@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SupabaseURL</key>
+	<string>https://lzskysnsqetlsnkwubrn.supabase.co</string>
+	<key>SupabasePublishableKey</key>
+	<string>sb_publishable_9ge1ARy5Sy0EGknmywKMbA_ev36Idid</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>127.0.0.1</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<false/>
+			</dict>
+		</dict>
+	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Outfit.ttf</string>
+	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Unlock Paevos to view your accounts and plans.</string>
+</dict>
+</plist>

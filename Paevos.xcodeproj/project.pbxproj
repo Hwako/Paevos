@@ -6,14 +6,71 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* Supabase */; };
+		166EC27C327C6B7A535A637D /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 0AD2CA3F72323B023F17DB32 /* FirebaseAuth */; };
+		843C3BB57726DEAF1F74D4DE /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 4266CCFA64F2F7B490368B0F /* FirebaseFirestore */; };
+		C931D4AB3084788A00374787 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4AA3084788900374787 /* Theme.swift */; };
+		C931D4AD3084789700374787 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4AC3084789700374787 /* Models.swift */; };
+		C931D4AF308478B000374787 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4AE308478B000374787 /* Engine.swift */; };
+		C931D4B1308478BE00374787 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4B0308478BE00374787 /* MockData.swift */; };
+		C931D4B33084795900374787 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4B23084795900374787 /* RootTabView.swift */; };
+		C931D4B53084798C00374787 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4B43084798C00374787 /* HomeView.swift */; };
+		C931D4B7308479C700374787 /* CheckSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4B6308479C700374787 /* CheckSheet.swift */; };
+		C931D4B9308479E300374787 /* DetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4B8308479E300374787 /* DetailsView.swift */; };
+		C931D4BB30847A0000374787 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4BA30847A0000374787 /* InsightsView.swift */; };
+		C962BA4D309DD24B00DA8531 /* PaevosAdvisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C962BA4C309DD24A00DA8531 /* PaevosAdvisor.swift */; };
+		C965A7A130A3E8C6007B39B5 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = C965A7A030A3E8C6007B39B5 /* CLAUDE.md */; };
+		C965A7A530A3EF25007B39B5 /* PaevosDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C965A7A430A3EF25007B39B5 /* PaevosDesignSystem.swift */; };
+		C9B9404B309C0E2A005B9894 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = C9B9404A309C0E2A005B9894 /* Algorithms */; };
+		C9B9404E309C0E5C005B9894 /* LinkKit in Frameworks */ = {isa = PBXBuildFile; productRef = C9B9404D309C0E5C005B9894 /* LinkKit */; };
+		C9B94050309C0E5C005B9894 /* LinkKitObjC in Frameworks */ = {isa = PBXBuildFile; productRef = C9B9404F309C0E5C005B9894 /* LinkKitObjC */; };
+		C9B94052309C0EC4005B9894 /* PlaidLinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9B94051309C0EC4005B9894 /* PlaidLinkView.swift */; };
+		C9F43FA7308EBD7900548C63 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F43FA6308EBD7800548C63 /* GoalsView.swift */; };
+		C9F43FA9308EBD8300548C63 /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F43FA8308EBD8300548C63 /* AnalyticsView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		C931D4AA3084788900374787 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		C931D4AC3084789700374787 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C931D4AE308478B000374787 /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		C931D4B0308478BE00374787 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		C931D4B23084795900374787 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		C931D4B43084798C00374787 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		C931D4B6308479C700374787 /* CheckSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckSheet.swift; sourceTree = "<group>"; };
+		C931D4B8308479E300374787 /* DetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsView.swift; sourceTree = "<group>"; };
+		C931D4BA30847A0000374787 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		C962BA4C309DD24A00DA8531 /* PaevosAdvisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaevosAdvisor.swift; sourceTree = "<group>"; };
+		C965A7A030A3E8C6007B39B5 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
+		C965A7A430A3EF25007B39B5 /* PaevosDesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaevosDesignSystem.swift; sourceTree = "<group>"; };
 		C9B5043C303F82EB00125230 /* Paevos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Paevos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9B94051309C0EC4005B9894 /* PlaidLinkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaidLinkView.swift; sourceTree = "<group>"; };
+		C9F43FA6308EBD7800548C63 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
+		C9F43FA8308EBD8300548C63 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C9B94054309C0EC8005B9894 /* Exceptions for "Paevos" folder in "Paevos" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C9B5043B303F82EB00125230 /* Paevos */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C9B5043E303F82EB00125230 /* Paevos */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C9B94054309C0EC8005B9894 /* Exceptions for "Paevos" folder in "Paevos" target */,
+			);
 			path = Paevos;
+			sourceTree = "<group>";
+		};
+		C9DE61B03095760A00402713 /* Design Previews 2 */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Design Previews 2";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +80,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000000000001 /* Supabase in Frameworks */,
+				C9B9404B309C0E2A005B9894 /* Algorithms in Frameworks */,
+				C9B9404E309C0E5C005B9894 /* LinkKit in Frameworks */,
+				C9B94050309C0E5C005B9894 /* LinkKitObjC in Frameworks */,
+				166EC27C327C6B7A535A637D /* FirebaseAuth in Frameworks */,
+				843C3BB57726DEAF1F74D4DE /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -34,6 +97,22 @@
 			children = (
 				C9B5043E303F82EB00125230 /* Paevos */,
 				C9B5043D303F82EB00125230 /* Products */,
+				C931D4AA3084788900374787 /* Theme.swift */,
+				C931D4AC3084789700374787 /* Models.swift */,
+				C931D4AE308478B000374787 /* Engine.swift */,
+				C931D4B0308478BE00374787 /* MockData.swift */,
+				C931D4B23084795900374787 /* RootTabView.swift */,
+				C931D4B43084798C00374787 /* HomeView.swift */,
+				C931D4B6308479C700374787 /* CheckSheet.swift */,
+				C931D4B8308479E300374787 /* DetailsView.swift */,
+				C931D4BA30847A0000374787 /* InsightsView.swift */,
+				C9F43FA6308EBD7800548C63 /* GoalsView.swift */,
+				C9F43FA8308EBD8300548C63 /* AnalyticsView.swift */,
+				C9DE61B03095760A00402713 /* Design Previews 2 */,
+				C9B94051309C0EC4005B9894 /* PlaidLinkView.swift */,
+				C962BA4C309DD24A00DA8531 /* PaevosAdvisor.swift */,
+				C965A7A030A3E8C6007B39B5 /* CLAUDE.md */,
+				C965A7A430A3EF25007B39B5 /* PaevosDesignSystem.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -62,9 +141,16 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C9B5043E303F82EB00125230 /* Paevos */,
+				C9DE61B03095760A00402713 /* Design Previews 2 */,
 			);
 			name = Paevos;
 			packageProductDependencies = (
+				A10000000000000000000002 /* Supabase */,
+				0AD2CA3F72323B023F17DB32 /* FirebaseAuth */,
+				4266CCFA64F2F7B490368B0F /* FirebaseFirestore */,
+				C9B9404A309C0E2A005B9894 /* Algorithms */,
+				C9B9404D309C0E5C005B9894 /* LinkKit */,
+				C9B9404F309C0E5C005B9894 /* LinkKitObjC */,
 			);
 			productName = Paevos;
 			productReference = C9B5043C303F82EB00125230 /* Paevos.app */;
@@ -94,6 +180,12 @@
 			);
 			mainGroup = C9B50433303F82EB00125230;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C9B94049309C0E2A005B9894 /* XCRemoteSwiftPackageReference "swift-algorithms" */,
+				C9B9404C309C0E5C005B9894 /* XCRemoteSwiftPackageReference "plaid-link-ios-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C9B5043D303F82EB00125230 /* Products */;
 			projectDirPath = "";
@@ -109,6 +201,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C965A7A130A3E8C6007B39B5 /* CLAUDE.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +212,20 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C931D4B33084795900374787 /* RootTabView.swift in Sources */,
+				C9F43FA9308EBD8300548C63 /* AnalyticsView.swift in Sources */,
+				C9F43FA7308EBD7900548C63 /* GoalsView.swift in Sources */,
+				C965A7A530A3EF25007B39B5 /* PaevosDesignSystem.swift in Sources */,
+				C931D4B9308479E300374787 /* DetailsView.swift in Sources */,
+				C931D4AB3084788A00374787 /* Theme.swift in Sources */,
+				C962BA4D309DD24B00DA8531 /* PaevosAdvisor.swift in Sources */,
+				C931D4B1308478BE00374787 /* MockData.swift in Sources */,
+				C931D4BB30847A0000374787 /* InsightsView.swift in Sources */,
+				C9B94052309C0EC4005B9894 /* PlaidLinkView.swift in Sources */,
+				C931D4B7308479C700374787 /* CheckSheet.swift in Sources */,
+				C931D4B53084798C00374787 /* HomeView.swift in Sources */,
+				C931D4AD3084789700374787 /* Models.swift in Sources */,
+				C931D4AF308478B000374787 /* Engine.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,8 +358,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GP6ZLGZ52A;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Paevos/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -282,8 +391,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GP6ZLGZ52A;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Paevos/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -328,6 +439,63 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/supabase/supabase-swift.git"; requirement = {kind = upToNextMajorVersion; minimumVersion = 2.5.1; }; };
+		2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+		C9B94049309C0E2A005B9894 /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-algorithms.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.1;
+			};
+		};
+		C9B9404C309C0E5C005B9894 /* XCRemoteSwiftPackageReference "plaid-link-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/plaid/plaid-link-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.3.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000002 /* Supabase */ = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */; productName = Supabase; };
+		0AD2CA3F72323B023F17DB32 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		4266CCFA64F2F7B490368B0F /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		C9B9404A309C0E2A005B9894 /* Algorithms */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9B94049309C0E2A005B9894 /* XCRemoteSwiftPackageReference "swift-algorithms" */;
+			productName = Algorithms;
+		};
+		C9B9404D309C0E5C005B9894 /* LinkKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9B9404C309C0E5C005B9894 /* XCRemoteSwiftPackageReference "plaid-link-ios-spm" */;
+			productName = LinkKit;
+		};
+		C9B9404F309C0E5C005B9894 /* LinkKitObjC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9B9404C309C0E5C005B9894 /* XCRemoteSwiftPackageReference "plaid-link-ios-spm" */;
+			productName = LinkKitObjC;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C9B50434303F82EB00125230 /* Project object */;
 }
