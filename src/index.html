@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paevos | Your money assistant</title>
-<meta name="description" content="Paevos is a money assistant for iPhone. See where your money goes, get a fresh daily budget, and work toward financial freedom. Join the waitlist.">
+<meta name="description" content="Paevos is a money assistant for iPhone. See your total cash, what's left to spend, the bills coming up, and whether a purchase fits before you buy. Join the waitlist.">
 <link rel="canonical" href="https://paevos.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://paevos.com/">
 <meta property="og:title" content="Paevos | Your money assistant">
-<meta property="og:description" content="Know it. Plan it. Own it. A money assistant for iPhone, coming soon.">
+<meta property="og:description" content="See your accounts, spending, bills, and goals in one place. Explore Paevos and check what you can afford before you buy.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#F3F1EB">
-<link rel="icon" href="/favicon.ico?v=3" sizes="48x48"><link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48"><link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --paper:#F3F1EB; --card:#FFFDFC; --marine:#087E8B; --deep:#075B63; --sea:#53C6A2; --ink:#102A30; --sub:#68777B;
-  --ok:#168A61; --warn:#D69A2D; --coral:#D95C4F; --border:#D9DED8; --line:#E6E9E3; --pill:#DFF3EC;
+  --paper:#F4F4F4; --card:#FFFFFF; --marine:#111111; --deep:#000000; --sea:#A6A6A6; --ink:#0A0A0A; --sub:#6B6B6B;
+  --ok:#0A0A0A; --border:#E0E0E0; --line:#EBEBEB; --pill:#EFEFEF;
   --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#DCEBE5}
+html{background:#E8E8E8}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font-family:var(--sans);color:var(--ink);background:transparent;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -33,12 +33,12 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--marine);outline-offset:3px}
 
 .pill{display:inline-flex;align-items:center;gap:7px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--pill);color:var(--deep)}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sea)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .h2{font-size:clamp(28px,3.3vw,48px);font-weight:400;letter-spacing:-.035em;line-height:1.1;text-align:center}
 .h2 em{font-style:italic;font-weight:500;color:var(--marine)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 17px;border:0;border-radius:999px;background:var(--deep);color:var(--paper);font:600 13px var(--sans);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(7,91,99,.25);transition:transform .3s,background .3s}
-.btn:hover{transform:translateY(-1px);background:var(--marine)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.25);transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-1px);background:#2B2B2B}
 .btn:disabled{opacity:.6;cursor:default;transform:none}
 .w{display:inline-block;will-change:transform,filter,opacity}
 .glass{position:absolute;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);
@@ -53,16 +53,16 @@ a{color:inherit;text-decoration:none}
 /* intro */
 .backdrop{position:fixed;inset:-40px;z-index:0;filter:blur(18px) saturate(1.1);transform:scale(1.3);
   background:
-   radial-gradient(60% 40% at 30% 75%,#53C6A2 0%,rgba(83,198,162,0) 70%),
-   radial-gradient(55% 45% at 75% 85%,#087E8B 0%,rgba(8,126,139,0) 70%),
-   radial-gradient(70% 50% at 50% 105%,#075B63 0%,rgba(7,91,99,0) 70%),
-   linear-gradient(#FFFDFC 0%,#F3F1EB 40%,#BFE3D6 70%,#5FB9A4 100%)}
+   radial-gradient(60% 40% at 30% 75%,#9A9A9A 0%,rgba(154,154,154,0) 70%),
+   radial-gradient(55% 45% at 75% 85%,#4A4A4A 0%,rgba(74,74,74,0) 70%),
+   radial-gradient(70% 50% at 50% 105%,#111 0%,rgba(17,17,17,0) 70%),
+   linear-gradient(#FFFFFF 0%,#F4F4F4 40%,#D6D6D6 70%,#8A8A8A 100%)}
 #app{position:relative;z-index:1;background:var(--card);transform-origin:50% 50vh;overflow:clip}
 body.intro #app{transform:scale(.9);border-radius:28px}
 
 /* nav */
 .nav{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:44px;padding:5px 5px 5px 16px;border-radius:999px;
-  background:rgba(255,253,252,.9);box-shadow:0 0 0 1px rgba(16,42,48,.06),0 6px 18px rgba(16,42,48,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.07),0 6px 18px rgba(0,0,0,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:500;letter-spacing:-.04em}
 .brand svg{width:26px;height:26px;flex:none}
 .nav-links{display:flex;gap:22px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
@@ -85,17 +85,17 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 .sway2{animation:sway 13s ease-in-out infinite alternate-reverse}
 .sway3{animation:sway 22s ease-in-out infinite alternate}
 @keyframes sway{to{transform:translateX(-40px)}}
-.birds path{fill:none;stroke:#102A30;stroke-width:2;stroke-linecap:round;opacity:.55}
+.birds path{fill:none;stroke:#0A0A0A;stroke-width:2;stroke-linecap:round;opacity:.55}
 .birds{animation:fly 40s linear infinite}
 @keyframes fly{from{transform:translate(-200px,0)}to{transform:translate(1700px,-60px)}}
-.trend{fill:none;stroke:#075B63;stroke-width:3;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600}
-.trend-dot{fill:#FFFDFC;stroke:#075B63;stroke-width:3;opacity:0}
+.trend{fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600}
+.trend-dot{fill:#FFF;stroke:#000;stroke-width:3;opacity:0}
 .hero-glass{position:absolute;inset:0;z-index:5;pointer-events:none}
 
 /* join form */
-.join{display:flex;gap:8px;position:relative;padding:5px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--border),0 8px 24px rgba(16,42,48,.08)}
+.join{display:flex;gap:8px;position:relative;padding:5px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--border),0 8px 24px rgba(0,0,0,.08)}
 .join input[type=email]{flex:1;min-width:0;height:40px;border:0;background:transparent;padding:0 14px;font:400 15px var(--sans);color:var(--ink);outline:none}
-.join input[type=email]::placeholder{color:#93A0A2}
+.join input[type=email]::placeholder{color:#9A9A9A}
 .join .btn{height:40px}
 .join .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .jl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -109,25 +109,25 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 .stack-wrap{position:absolute;z-index:2;left:50%;bottom:2%;transform:translateX(-50%);width:min(360px,62vw);aspect-ratio:1;perspective:1100px}
 .stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
 .stack i{position:absolute;inset:0;border-radius:22%}
-.stack i:nth-child(1){background:#102A30}
-.stack i:nth-child(2){background:#087E8B;transform:translateZ(40px)}
-.stack i:nth-child(3){background:#53C6A2;transform:translateZ(80px)}
-.stack i:nth-child(4){background:#075B63;transform:translateZ(120px);box-shadow:inset 0 0 0 1.5px rgba(83,198,162,.6)}
+.stack i:nth-child(1){background:#000}
+.stack i:nth-child(2){background:#5C5C5C;transform:translateZ(40px)}
+.stack i:nth-child(3){background:#BDBDBD;transform:translateZ(80px)}
+.stack i:nth-child(4){background:#F2F2F2;transform:translateZ(120px);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.08)}
 .stack i:nth-child(4)::before,.stack i:nth-child(4)::after{content:"";position:absolute;height:14%;width:48%;border-radius:40px}
-.stack i:nth-child(4)::before{left:34%;top:33%;background:#53C6A2}
-.stack i:nth-child(4)::after{left:22%;top:53%;background:#FFFDFC}
+.stack i:nth-child(4)::before{left:34%;top:33%;background:#A6A6A6}
+.stack i:nth-child(4)::after{left:22%;top:53%;background:#000}
 .stats-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 16px}
 .stats-inner .h2{margin-bottom:0}.stats-inner .stats-note{margin-bottom:14px}
 .cards{position:relative;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(900px,100%)}
-.card{height:150px;padding:18px 22px;border-radius:22px;background:var(--sea);display:flex;flex-direction:column;justify-content:space-between;
+.card{height:150px;padding:18px 22px;border-radius:22px;background:#0A0A0A;display:flex;flex-direction:column;justify-content:space-between;
   -webkit-mask:radial-gradient(circle 17px at 0 55%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 17px at 100% 55%,#0000 97%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 17px at 0 55%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 17px at 100% 55%,#0000 97%,#000) right/51% 100% no-repeat}
-.card span{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#0E3B33}
-.card b{font-size:clamp(32px,3.5vw,46px);font-weight:600;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
-.card b small{font-size:.42em;font-weight:500;letter-spacing:0;color:#0E3B33}
-.cards-shadow{width:min(840px,94%);height:10px;margin-top:-18px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,42,48,.1),transparent);z-index:3}
+.card span{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A3A3A3}
+.card b{font-size:clamp(32px,3.5vw,46px);font-weight:600;letter-spacing:-.04em;color:#FFF;font-variant-numeric:tabular-nums}
+.card b small{font-size:.42em;font-weight:500;letter-spacing:0;color:#A3A3A3}
+.cards-shadow{width:min(840px,94%);height:10px;margin-top:-18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.12),transparent);z-index:3}
 .feat-wrap{position:relative;width:min(880px,100%);display:flex;justify-content:center}
-.band{position:absolute;z-index:5;left:50%;top:-8px;transform:translateX(-50%);width:min(360px,62vw);height:66px;background:rgba(255,253,252,.14);
+.band{position:absolute;z-index:5;left:50%;top:-8px;transform:translateX(-50%);width:min(360px,62vw);height:66px;background:rgba(255,255,255,.14);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 .feats{position:relative;z-index:6;display:flex;justify-content:space-between;gap:24px;width:100%;padding:8px 10px}
@@ -147,16 +147,34 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 .panel:focus-visible{box-shadow:inset 0 0 0 2px var(--marine)}
 .panel-in{position:absolute;left:clamp(14px,1.8vw,28px);bottom:10vh;display:flex;align-items:flex-end;gap:clamp(16px,2vw,30px);width:max-content}
 .num{font-size:clamp(170px,36vh,380px);font-weight:600;line-height:.74;letter-spacing:-.07em}
-.panel:nth-child(1) .num{color:var(--deep)}
-.panel:nth-child(2) .num{color:var(--marine)}
-.panel:nth-child(3) .num{color:var(--sea)}
+.panel:nth-child(1) .num{color:#000}
+.panel:nth-child(2) .num{color:#5C5C5C}
+.panel:nth-child(3) .num{color:#A6A6A6}
 .step{position:relative;width:min(400px,30vw);padding-bottom:4px;opacity:0;transform:translateX(-24px);filter:blur(6px);transition:opacity .4s,transform .5s,filter .4s}
 .panel.is-active .step{opacity:1;transform:none;filter:none;transition:opacity .7s .4s,transform .9s .35s cubic-bezier(.2,.8,.2,1),filter .7s .4s}
 .step h3{font-size:clamp(22px,1.8vw,28px);font-weight:400;letter-spacing:-.03em;margin-bottom:12px}
-.step p{font-size:14.5px;line-height:1.45;color:#2E4146}
+.step p{font-size:14.5px;line-height:1.45;color:#333}
 .step .chip{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--paper);color:var(--deep);box-shadow:0 0 0 1px var(--border)}
 .step .chip b{color:var(--ok)}
 .mini-cloud{position:absolute;left:-10%;bottom:calc(100% + clamp(60px,12vh,140px));width:min(18vw,250px);max-width:none;animation:driftA 9s ease-in-out infinite alternate;pointer-events:none}
+
+/* budget, goals, ask */
+.more{position:relative;background:var(--card);padding:16vh 4vw 14vh;display:flex;flex-direction:column;align-items:center;gap:52px}
+.more-head{display:flex;flex-direction:column;align-items:center;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(1080px,100%)}
+.tile{border-radius:24px;background:var(--paper);padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;min-height:360px}
+.tile .lab{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
+.tile h3{font-size:clamp(22px,1.8vw,26px);font-weight:400;letter-spacing:-.03em}
+.tile p{font-size:14.5px;line-height:1.45;color:#333}
+.viz{margin-top:auto;background:#FFF;border-radius:16px;padding:16px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px}
+.viz .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--sub)}
+.viz .row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.viz .bar{height:8px;border-radius:9px;background:#E6E6E6;overflow:hidden;margin-bottom:4px}
+.viz .bar i{display:block;height:100%;border-radius:inherit;background:#000}
+.viz .bar.soft i{background:#8A8A8A}
+.bubble{align-self:flex-end;max-width:88%;background:#000;color:#FFF;font-size:13px;line-height:1.4;padding:9px 13px;border-radius:16px 16px 4px 16px}
+.bubble.them{align-self:flex-start;background:#F0F0F0;color:var(--ink);border-radius:16px 16px 16px 4px}
+.trust{font:400 12px var(--mono);letter-spacing:.03em;color:var(--sub);text-align:center;max-width:62ch;line-height:1.6}
 
 /* cta */
 .cta{position:relative;height:110vh;min-height:740px;overflow:hidden;background:var(--card)}
@@ -170,19 +188,19 @@ body.intro #app{transform:scale(.9);border-radius:28px}
 .petal{position:absolute;top:-20px;width:13px;height:5px;border-radius:9px;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
 .cta-card{position:absolute;z-index:4;left:50%;top:26%;transform:translateX(-50%);width:min(680px,calc(100% - 32px));padding:46px 28px 46px;text-align:center;border-radius:26px;
-  background:linear-gradient(to bottom,rgba(255,253,252,.97) 0%,rgba(255,253,252,.86) 45%,rgba(255,253,252,.55) 100%);border:1px solid rgba(255,255,255,.7);
-  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 30px 60px rgba(4,30,36,.25)}
+  background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .cta-card .h2{margin:16px 0 10px;font-size:clamp(26px,3vw,42px)}
-.cta-card>p{font-size:15px;color:#2E4146;margin:0 auto 22px;max-width:44ch;line-height:1.5}
+.cta-card>p{font-size:15px;color:#333;margin:0 auto 22px;max-width:44ch;line-height:1.5}
 .cta-card .joinslot{width:min(440px,100%);margin:0 auto}
 
 /* footer */
-footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;row-gap:22px;color:var(--ink)}
+footer{background:#000;padding:34px 4vw 22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;row-gap:22px;color:#FFF}
 .f-logo{width:72px;height:72px;overflow:visible}
-.f-links{display:flex;gap:24px;font-size:13px;color:#0E3B33}
+.f-links{display:flex;gap:24px;font-size:13px;color:#D4D4D4}
 .f-links a:hover{text-decoration:underline}
-.f-right{justify-self:end;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#0E3B33}
-.f-copy{grid-column:1/-1;text-align:center;font-size:11px;color:#0E3B33}
+.f-right{justify-self:end;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8A8A8A}
+.f-copy{grid-column:1/-1;text-align:center;font-size:11px;color:#8A8A8A}
 
 @media (max-width:900px){
   .nav{gap:22px}.nav-links{display:none}
@@ -202,6 +220,7 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
   .num{font-size:150px}
   .step,.panel.is-active .step{opacity:1;transform:none;filter:none;width:auto}
   .mini-cloud{display:none}
+  .more{padding:10vh 16px 60px;gap:36px}.tiles{grid-template-columns:1fr}.tile{min-height:0}.viz{margin-top:14px}
   .cta{height:auto;min-height:0;padding:60px 0 0}.cta-img{position:relative;height:92vh;min-height:640px}
   .cta-card{top:120px;padding:34px 18px 40px}
   footer{grid-template-columns:1fr;justify-items:center;text-align:center}.f-right{justify-self:center}.f-links{gap:18px;flex-wrap:wrap;justify-content:center}
@@ -211,13 +230,106 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
   .drift-a,.drift-b,.petal,.sway1,.sway2,.sway3,.birds,.mini-cloud,.twinkle{animation:none!important}
   .trend{stroke-dashoffset:0}.trend-dot{opacity:1}
 }
+
+/* The app is the main visual. The landscape and motion remain as atmosphere. */
+.hero-copy{top:26%;left:7vw;right:auto;width:min(47vw,650px);text-align:left;align-items:flex-start;padding:0}
+#heroTitle{font-size:clamp(42px,5vw,76px)}
+.hero-kicker{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#626262;margin-bottom:24px}
+.hero-sub{max-width:48ch;margin-top:24px;color:#484848}
+.hero-form{display:flex;align-items:center;gap:22px;margin-top:28px;width:auto}
+.hero-form .btn{height:46px;padding:0 22px;gap:18px}
+.hero-secondary{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.hero-preview{position:absolute;z-index:7;right:10vw;top:14%;width:min(24vw,335px);transform:rotate(5deg);filter:drop-shadow(0 26px 40px rgba(0,0,0,.29));transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+.hero-preview:hover{transform:rotate(1deg) translateY(-8px);filter:drop-shadow(0 34px 44px rgba(0,0,0,.32))}
+.hero-preview img{width:100%;height:auto;border-radius:12%}
+.hero-media{height:42%;opacity:.72}
+.hero-glass{opacity:.55}
+
+.app-showcase{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,530px);align-items:center;gap:7vw;background:#f4f4f2;min-height:960px;padding:100px max(5vw,32px);overflow:hidden}
+.showcase-copy{position:relative;z-index:2;max-width:590px;margin-left:auto}
+.showcase-copy .h2,.afford-copy .h2{text-align:left;margin:20px 0 18px;font-size:clamp(40px,4.5vw,68px)}
+.showcase-copy .h2 em,.afford-copy .h2 em{color:#234333}
+.showcase-intro,.afford-copy>p{font-size:17px;line-height:1.55;color:#535955;max-width:47ch}
+.screen-picker{margin-top:34px;border-top:1px solid #d7ded8}
+.screen-choice{width:100%;display:flex;gap:26px;align-items:center;text-align:left;border:0;border-bottom:1px solid #d7ded8;background:transparent;padding:14px 0;color:#3b433e;cursor:pointer;transition:padding .25s,background .25s,color .25s}
+.screen-choice:hover,.screen-choice.active{padding-left:12px;background:#e4ebe5;color:#10251b}
+.screen-choice>b{font:500 11px var(--mono);color:#83968a}
+.screen-choice span{font-size:20px;font-weight:500;letter-spacing:-.025em}
+.screen-choice small{display:block;margin-top:2px;font-size:12px;font-weight:400;letter-spacing:0;color:#6c786f}
+.demo-link{display:inline-flex;align-items:center;gap:18px;margin-top:28px;font-size:14px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:5px}
+.demo-link:hover{color:#285640}
+.sample-note{margin-top:18px;font:400 11px/1.5 var(--mono);color:#7e8981;max-width:48ch}
+.showcase-visual{height:890px;display:grid;place-items:center;position:relative}
+.showcase-orbit{position:absolute;width:610px;height:610px;border-radius:50%;background:radial-gradient(circle,#d3e2d6 0,#e7eee9 53%,transparent 72%);filter:blur(3px)}
+.demo-device{position:relative;width:390px;height:844px;border:10px solid #0b0e0c;border-radius:58px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #3d4940,0 30px 70px rgba(11,25,17,.28);transform:scale(.88);transform-origin:center}
+.demo-device iframe{width:390px;height:844px;border:0;display:block;margin:-10px 0 0 -10px}
+.demo-device img{display:none}
+.device-caption{position:absolute;bottom:2px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#728578}
+
+.afford-story{position:relative;display:grid;grid-template-columns:minmax(320px,520px) minmax(0,600px);align-items:center;justify-content:center;gap:8vw;min-height:920px;padding:100px 5vw;background:#0c100e;color:#f6faf7;overflow:hidden}
+.afford-glow{position:absolute;left:-20%;top:-20%;width:85%;height:130%;background:radial-gradient(circle,rgba(41,85,57,.35),transparent 63%);pointer-events:none}
+.afford-screen{position:relative;z-index:1;justify-self:center;width:min(375px,100%);transform:rotate(-4deg);filter:drop-shadow(0 25px 45px rgba(0,0,0,.55))}
+.afford-screen img{width:100%;border-radius:12%}
+.afford-copy{position:relative;z-index:1}
+.afford-copy .pill{background:#213528;color:#d0e4d5}
+.afford-copy .pill::before{background:#8bb39a}
+.afford-copy .h2 em{color:#a9cfb4}
+.afford-copy>p{color:#abb9ae}
+.afford-steps{margin-top:38px;border-top:1px solid #34443a}
+.afford-steps>div{display:flex;gap:28px;padding:18px 0;border-bottom:1px solid #34443a}
+.afford-steps span{font:500 11px var(--mono);color:#84a891;padding-top:4px}
+.afford-steps p{color:#9eada2;font-size:14px;line-height:1.45}
+.afford-steps b{display:block;color:#eef5ef;font-size:17px;font-weight:500;margin-bottom:5px}
+.afford-copy .demo-link:hover{color:#bbdac5}
+
+.more{background:#f8f8f6}
+.more-head .h2 em{color:#234333}
+.tile{background:#eeefec;min-height:560px;overflow:hidden;padding-bottom:0}
+.tile-screen{height:320px;margin:12px -24px 0;overflow:hidden;position:relative;display:flex;justify-content:center;background:#dfe6df}
+.tile-screen img{width:230px;height:auto;align-self:flex-start;border-radius:30px 30px 0 0;box-shadow:0 0 0 6px #141a16,0 20px 40px rgba(0,0,0,.2)}
+.tile:nth-child(2) .tile-screen{background:#e1e7e2}
+.tile:nth-child(3) .tile-screen{background:#d8e2db}
+
+@media(max-width:1000px){
+  .hero-preview{right:3vw;width:30vw}.hero-copy{left:5vw;width:55vw}
+  .app-showcase{grid-template-columns:1fr 420px;gap:2vw;padding:80px 4vw}
+  .showcase-visual{transform:scale(.85);transform-origin:center}
+}
+@media(max-width:760px){
+  .hero{height:100svh;min-height:820px}
+  .hero-copy{top:105px;left:22px;right:22px;width:auto;align-items:flex-start}
+  #heroTitle{font-size:clamp(39px,10vw,56px)}
+  .hero-kicker{margin-bottom:14px}
+  .hero-sub{margin-top:15px;font-size:14px;max-width:43ch}
+  .hero-form{margin-top:22px;gap:16px}.hero-form .btn{height:42px;font-size:12px;padding:0 16px}.hero-secondary{font-size:12px}
+  .hero-preview{top:405px;left:50%;right:auto;width:min(59vw,280px);transform:translateX(-50%) rotate(5deg)}
+  .hero-preview:hover{transform:translateX(-50%) rotate(2deg)}
+  .hero-media{height:48%}
+  .app-showcase{grid-template-columns:1fr;gap:0;min-height:0;padding:78px 22px 54px}
+  .showcase-copy{margin:0;max-width:none}
+  .showcase-copy .h2,.afford-copy .h2{font-size:clamp(38px,10vw,55px)}
+  .showcase-intro,.afford-copy>p{font-size:15px}
+  .screen-picker{margin-top:25px}
+  .screen-choice{padding:11px 0}.screen-choice span{font-size:17px}.screen-choice small{font-size:11px}
+  .showcase-visual{height:auto;transform:none;display:block;margin-top:40px}
+  .showcase-orbit,.device-caption{display:none}
+  .demo-device{width:min(75vw,320px);height:auto;aspect-ratio:390/844;margin:0 auto;transform:none;border-width:7px;border-radius:42px}
+  .demo-device iframe{display:none}
+  .demo-device img{display:block;width:100%;height:100%;object-fit:cover}
+  .afford-story{grid-template-columns:1fr;gap:48px;padding:76px 22px}
+  .afford-screen{order:2;width:min(69vw,300px)}.afford-copy{order:1}
+  .tile{min-height:540px}.tile-screen{height:300px}
+}
+@media(max-width:420px){.hero{min-height:780px}.hero-preview{top:435px;width:58vw}.hero-form{gap:13px}}
+@media(prefers-reduced-motion:reduce){.hero-preview,.afford-screen{transform:none}.hero-preview{left:auto;right:10%}}
+
 </style>
 </head>
 <body class="intro">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F2F8F5"/><stop offset="1" stop-color="#DCEFE8"/></linearGradient>
+    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F5F5F5"/><stop offset="1" stop-color="#E3E3E3"/></linearGradient>
     <symbol id="cloud" viewBox="0 0 440 150">
       <g fill="url(#cg)">
         <ellipse cx="300" cy="112" rx="135" ry="13" opacity=".75"/>
@@ -235,8 +347,8 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
 
 <section class="hero" id="hero">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="#hero" aria-label="Paevos home"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#075B63"/><rect x="348" y="340" width="443" height="147" rx="73.5" fill="#53C6A2"/><rect x="233" y="537" width="443" height="147" rx="73.5" fill="#FFFDFC"/></svg>paevos</a>
-    <div class="nav-links"><a href="#stats">Features</a><a href="#loop">How it works</a></div>
+    <a class="brand" href="#hero" aria-label="Paevos home"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#000"/><rect x="348" y="340" width="443" height="147" rx="73.5" fill="#A6A6A6"/><rect x="233" y="537" width="443" height="147" rx="73.5" fill="#FFF"/></svg>paevos</a>
+    <div class="nav-links"><a href="#stats">The app</a><a href="#loop">Afford it</a><a href="#more">Explore screens</a></div>
     <a class="btn" href="#cta">Join the waitlist</a>
   </nav>
 
@@ -244,20 +356,22 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
   <div class="cloud cloud-r" data-par="-90" aria-hidden="true"><svg class="cloud-svg drift-b" viewBox="0 0 440 150" style="transform-origin:center"><g transform="translate(440 0) scale(-1 1)"><use href="#cloud"/></g></svg></div>
 
   <div class="hero-copy" id="heroCopy">
-    <h1 id="heroTitle" class="split">Know where your money stands.<br>Plan it. <em>Own it.</em></h1>
-    <p class="hero-sub" id="heroSub">Paevos is your money assistant for iPhone. A fresh daily budget, a health score that shows its work, and goals with real finish dates.</p>
-    <div class="hero-form" id="heroForm"><div class="joinslot" data-slot="hero"></div></div>
+    <span class="hero-kicker">Your money, in one clear place.</span>
+    <h1 id="heroTitle" class="split">See where you stand.<br><em>Move with confidence.</em></h1>
+    <p class="hero-sub" id="heroSub">Paevos brings your accounts, spending, bills, and goals together. Check what you can afford before you buy, then see exactly why.</p>
+    <div class="hero-form" id="heroForm"><a class="btn" href="#stats">Explore the app <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#cta">Get early access</a></div>
   </div>
+  <a class="hero-preview" href="#stats" aria-label="Explore the Paevos app preview"><img src="/assets/app/home.png" alt="Paevos Home screen showing total cash, connected accounts, and Afford it" width="390" height="844"></a>
 
   <div class="hero-media" aria-hidden="true">
     <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
       <defs>
-        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8EFE6"/><stop offset="1" stop-color="#BFE3D6"/></linearGradient>
-        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD5BF"/><stop offset="1" stop-color="#6CC4AA"/></linearGradient>
-        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#53C6A2"/><stop offset="1" stop-color="#2FA48D"/></linearGradient>
-        <linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E8D96"/><stop offset="1" stop-color="#087E8B"/></linearGradient>
-        <linearGradient id="h5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#075B63"/><stop offset="1" stop-color="#05434A"/></linearGradient>
-        <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDFC" stop-opacity="0"/><stop offset=".5" stop-color="#FFFDFC" stop-opacity=".8"/><stop offset="1" stop-color="#FFFDFC" stop-opacity="0"/></linearGradient>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDEDED"/><stop offset="1" stop-color="#DEDEDE"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4C4C4"/><stop offset="1" stop-color="#ABABAB"/></linearGradient>
+        <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C8C8C"/><stop offset="1" stop-color="#6E6E6E"/></linearGradient>
+        <linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D3D3D"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>
+        <linearGradient id="h5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#000"/></linearGradient>
+        <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFF" stop-opacity=".8"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
       </defs>
       <g class="sway3"><path fill="url(#h1)" d="M-100 260 C 120 200 260 230 420 205 C 600 175 760 230 940 200 C 1120 170 1300 215 1560 185 L1560 600 L-100 600Z"/></g>
       <g class="birds"><path d="M0 140 q8 -8 16 0 q8 -8 16 0"/><path d="M40 120 q6 -6 12 0 q6 -6 12 0"/><path d="M-30 110 q5 -5 10 0 q5 -5 10 0"/></g>
@@ -273,58 +387,70 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
   <div class="hero-glass" id="heroGlass" aria-hidden="true"></div>
 </section>
 
-<section class="stats" id="stats">
-  <div class="sq-field" data-count="22"></div>
-  <div class="stack-wrap" aria-hidden="true"><div class="stack" id="stack"><i></i><i></i><i></i><i></i></div></div>
-  <div class="stats-inner">
-    <span class="pill reveal">Every morning</span>
-    <h2 class="h2 split">Your whole money picture,<br>in <em>four numbers.</em></h2>
-    <p class="stats-note reveal">Example numbers. Yours come straight from your bank.</p>
-    <div class="cards" id="cards">
-      <div class="card"><span>Safe to spend today</span><b data-to="46" data-dec="0" data-pre="$" data-suf="">$0</b></div>
-      <div class="card"><span>Health score</span><b data-to="81" data-dec="0" data-pre="" data-suf="<small> /100</small>">0<small> /100</small></b></div>
-      <div class="card"><span>Days to payday</span><b data-to="9" data-dec="0" data-pre="" data-suf="">0</b></div>
-      <div class="card"><span>Under last month</span><b data-to="208" data-dec="0" data-pre="$" data-suf="">$0</b></div>
+<section class="app-showcase" id="stats">
+  <div class="showcase-copy">
+    <span class="pill reveal">A real look inside</span>
+    <h2 class="h2 split">A calmer way to<br><em>know your money.</em></h2>
+    <p class="showcase-intro reveal">This is the Paevos app design. Explore the same Home, Activity, Budget, Goals, and Ask screens we’re building for iPhone.</p>
+    <div class="screen-picker" role="group" aria-label="Choose an app screen">
+      <button class="screen-choice active" type="button" data-screen="home"><b>01</b><span>Home<small>Cash, accounts, upcoming bills</small></span></button>
+      <button class="screen-choice" type="button" data-screen="activity"><b>02</b><span>Activity<small>Every transaction, with context</small></span></button>
+      <button class="screen-choice" type="button" data-screen="budget"><b>03</b><span>Budget<small>What’s left in each category</small></span></button>
+      <button class="screen-choice" type="button" data-screen="goals"><b>04</b><span>Goals<small>Save up and pay down</small></span></button>
+      <button class="screen-choice" type="button" data-screen="ask"><b>05</b><span>Ask<small>Answers from your money</small></span></button>
     </div>
-    <div class="cards-shadow" aria-hidden="true"></div>
-    <div class="feat-wrap">
-      <div class="band" id="band" aria-hidden="true"></div>
-      <div class="feats"><span>Daily budget</span><span>Health score</span><span>Ask</span><span>Activity</span><span>Goals</span></div>
-    </div>
+    <a class="demo-link" href="/demo/" target="_blank" rel="noopener">Open the interactive demo <span aria-hidden="true">↗</span></a>
+    <p class="sample-note">Interactive design preview with sample data. Bank connections and Ask responses are coming with the app.</p>
+  </div>
+  <div class="showcase-visual reveal">
+    <div class="showcase-orbit" aria-hidden="true"></div>
+    <div class="demo-device"><iframe id="demoFrame" title="Interactive Paevos app demo" src="/demo/green-directions/?direction=forest&amp;dark=accent&amp;theme=dark&amp;embed=1&amp;tab=home" loading="lazy"></iframe><img id="demoStill" src="/assets/app/home.png" alt="Paevos Home screen" width="390" height="844"></div>
+    <span class="device-caption">Tap inside the app to explore</span>
   </div>
 </section>
 
-<section class="loop" id="loop">
-  <div class="loop-cloud" data-par="-50" aria-hidden="true">
-    <svg class="cloud-svg drift-a" viewBox="0 0 440 150"><use href="#cloud"/></svg>
-    <div class="glass" style="left:6%;top:30%;width:15%"></div>
-    <div class="glass" style="left:23%;top:58%;width:13%"></div>
-    <div class="glass" style="left:38%;top:24%;width:13%"></div>
-  </div>
-  <div class="loop-head">
-    <span class="pill reveal">Can I afford it?</span>
-    <h2 class="h2 split">One question,<br>answered <em>before you pay.</em></h2>
-  </div>
-  <div class="track" id="track">
-    <div class="panel is-active" tabindex="0" aria-label="Step 1: You ask">
-      <div class="panel-in"><div class="num">1</div><div class="step">
-        <svg class="mini-cloud" viewBox="0 0 440 150" aria-hidden="true"><g transform="translate(440 0) scale(-1 1)"><use href="#cloud"/></g></svg>
-        <h3>You ask</h3><p>Type any amount, like $120 for new sneakers. That's the whole input. No categories, no forms.</p>
-        <span class="chip">Sneakers / $120</span></div></div>
+<section class="afford-story" id="loop">
+  <div class="afford-glow" aria-hidden="true"></div>
+  <div class="afford-screen reveal"><img src="/assets/app/afford.png" alt="Paevos Afford it screen, with a purchase amount and options to protect bills and budget" width="390" height="844"></div>
+  <div class="afford-copy">
+    <span class="pill reveal">Afford it</span>
+    <h2 class="h2 split">Before you buy,<br><em>see what it means.</em></h2>
+    <p class="reveal">Enter a price. Paevos checks your available cash against upcoming bills, the rest of your budget, and the buffer you want to keep.</p>
+    <div class="afford-steps">
+      <div><span>01</span><p><b>Set the amount</b>Type exactly what you’re thinking of spending.</p></div>
+      <div><span>02</span><p><b>Keep essentials covered</b>Include bills, budget, and your own safety buffer.</p></div>
+      <div><span>03</span><p><b>Get a clear answer</b>See what would be left and decide for yourself.</p></div>
     </div>
-    <div class="panel" tabindex="0" aria-label="Step 2: Paevos checks">
-      <div class="panel-in"><div class="num">2</div><div class="step">
-        <svg class="mini-cloud" viewBox="0 0 440 150" aria-hidden="true"><use href="#cloud"/></svg>
-        <h3>Paevos checks</h3><p>It looks at your real balance, the bills due before payday, and how many days are left until money comes in.</p>
-        <span class="chip">$418 spendable / 9 days</span></div></div>
+    <a class="demo-link" href="/demo/" target="_blank" rel="noopener">Try it in the demo <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <div class="more-head">
+    <span class="pill reveal">Budget, goals, Ask</span>
+    <h2 class="h2 split">Built for the money<br>you <em>actually have.</em></h2>
+  </div>
+  <div class="tiles">
+    <div class="tile reveal">
+      <span class="lab">Budget</span>
+      <h3>See what's left</h3>
+      <p>Set category amounts and see what remains as spending comes in from your connected accounts.</p>
+      <div class="tile-screen"><img src="/assets/app/budget.png" alt="Paevos Budget screen" width="390" height="844"></div>
     </div>
-    <div class="panel" tabindex="0" aria-label="Step 3: A straight answer">
-      <div class="panel-in"><div class="num">3</div><div class="step">
-        <svg class="mini-cloud" viewBox="0 0 440 150" aria-hidden="true"><g transform="translate(440 0) scale(-1 1)"><use href="#cloud"/></g></svg>
-        <h3>A straight answer</h3><p>Fits, tight, or over pace, with the reason in plain English and what it does to your daily budget.</p>
-        <span class="chip"><b>Fits</b> / $46 → $33 a day</span></div></div>
+    <div class="tile reveal">
+      <span class="lab">Goals</span>
+      <h3>Save and pay down, side by side</h3>
+      <p>An emergency fund, a trip, a credit card. See progress toward savings goals and debt payoff in one place.</p>
+      <div class="tile-screen"><img src="/assets/app/goals.png" alt="Paevos Goals screen" width="390" height="844"></div>
+    </div>
+    <div class="tile reveal">
+      <span class="lab">Ask</span>
+      <h3>What's on your mind?</h3>
+      <p>Ask what’s coming up, where your money went, or whether a purchase fits. Paevos grounds its answers in your numbers.</p>
+      <div class="tile-screen"><img src="/assets/app/ask.png" alt="Paevos Ask screen" width="390" height="844"></div>
     </div>
   </div>
+  <p class="trust reveal">Screens shown with sample data. Paevos is being built to connect accounts through Plaid with read-only access.</p>
 </section>
 
 <section class="cta" id="cta">
@@ -333,20 +459,20 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
     <div id="ctaImg">
       <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2126"/><stop offset=".55" stop-color="#0A3C42"/><stop offset="1" stop-color="#087E8B"/></linearGradient>
-          <radialGradient id="moonG" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#F3F1EB"/><stop offset=".56" stop-color="#F3F1EB" stop-opacity=".18"/><stop offset="1" stop-color="#F3F1EB" stop-opacity="0"/></radialGradient>
-          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#53C6A2" stop-opacity=".35"/><stop offset="1" stop-color="#075B63" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#141414"/><stop offset="1" stop-color="#3A3A3A"/></linearGradient>
+          <radialGradient id="moonG" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#FFF"/><stop offset=".56" stop-color="#FFF" stop-opacity=".18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A8A8A" stop-opacity=".35"/><stop offset="1" stop-color="#111" stop-opacity=".9"/></linearGradient>
         </defs>
         <rect width="1440" height="700" fill="url(#sky)"/>
-        <g fill="#F3F1EB" id="stars"></g>
+        <g fill="#FFF" id="stars"></g>
         <circle cx="1060" cy="190" r="80" fill="url(#moonG)"/>
-        <path fill="#0D4A50" d="M0 420 C 200 360 360 400 520 370 C 700 335 860 400 1040 365 C 1220 332 1340 380 1440 360 L1440 700 L0 700Z"/>
-        <path fill="#0A3C42" d="M0 480 C 240 430 420 470 640 445 C 860 420 1020 470 1220 445 C 1320 433 1390 442 1440 438 L1440 700 L0 700Z"/>
+        <path fill="#262626" d="M0 420 C 200 360 360 400 520 370 C 700 335 860 400 1040 365 C 1220 332 1340 380 1440 360 L1440 700 L0 700Z"/>
+        <path fill="#171717" d="M0 480 C 240 430 420 470 640 445 C 860 420 1020 470 1220 445 C 1320 433 1390 442 1440 438 L1440 700 L0 700Z"/>
         <rect y="520" width="1440" height="180" fill="url(#lake)"/>
-        <ellipse cx="1060" cy="560" rx="70" ry="6" fill="#F3F1EB" opacity=".35"/>
-        <ellipse cx="1060" cy="585" rx="45" ry="4" fill="#F3F1EB" opacity=".22"/>
-        <ellipse cx="1060" cy="606" rx="25" ry="3" fill="#F3F1EB" opacity=".15"/>
-        <path fill="#0B2126" d="M0 600 C 260 570 460 610 760 590 C 1000 575 1200 612 1440 590 L1440 700 L0 700Z"/>
+        <ellipse cx="1060" cy="560" rx="70" ry="6" fill="#FFF" opacity=".35"/>
+        <ellipse cx="1060" cy="585" rx="45" ry="4" fill="#FFF" opacity=".22"/>
+        <ellipse cx="1060" cy="606" rx="25" ry="3" fill="#FFF" opacity=".15"/>
+        <path fill="#000" d="M0 600 C 260 570 460 610 760 590 C 1000 575 1200 612 1440 590 L1440 700 L0 700Z"/>
       </svg>
     </div>
   </div>
@@ -354,21 +480,21 @@ footer{background:var(--sea);padding:34px 4vw 22px;display:grid;grid-template-co
   <div class="cta-card" id="ctaCard">
     <span class="pill">Early access</span>
     <h2 class="h2 split">Freedom starts with knowing <em>where you stand.</em></h2>
-    <p class="reveal">Join the waitlist and get Paevos the day it lands on the App Store. One email at launch, nothing else.</p>
+    <p class="reveal">Join the waitlist for launch updates and early access to Paevos on iPhone.</p>
     <div class="joinslot reveal" data-slot="final"></div>
   </div>
 </section>
 
 <footer id="footer">
   <svg class="f-logo" viewBox="0 0 80 80" aria-label="Paevos">
-    <rect id="fRing" x="4" y="4" width="72" height="72" rx="18" fill="none" stroke="#102A30" stroke-width="2.4" stroke-dasharray="270" stroke-dashoffset="270"/>
-    <circle class="fdot" cx="22" cy="40" r="4.5" fill="#102A30"/>
-    <circle class="fdot" cx="40" cy="40" r="4.5" fill="#102A30"/>
-    <circle class="fdot" cx="58" cy="40" r="4.5" fill="#102A30"/>
-    <path id="fTop" d="M37 32 H55" fill="none" stroke="#FFFDFC" stroke-width="10" stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18"/>
-    <path id="fBot" d="M26 48 H44" fill="none" stroke="#102A30" stroke-width="10" stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18"/>
+    <rect id="fRing" x="4" y="4" width="72" height="72" rx="18" fill="none" stroke="#FFF" stroke-width="2.4" stroke-dasharray="270" stroke-dashoffset="270"/>
+    <circle class="fdot" cx="22" cy="40" r="4.5" fill="#FFF"/>
+    <circle class="fdot" cx="40" cy="40" r="4.5" fill="#FFF"/>
+    <circle class="fdot" cx="58" cy="40" r="4.5" fill="#FFF"/>
+    <path id="fTop" d="M37 32 H55" fill="none" stroke="#A6A6A6" stroke-width="10" stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18"/>
+    <path id="fBot" d="M26 48 H44" fill="none" stroke="#FFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18"/>
   </svg>
-  <nav class="f-links" aria-label="Footer"><a href="#stats">Features</a><a href="#loop">How it works</a><a href="#cta">Waitlist</a></nav>
+  <nav class="f-links" aria-label="Footer"><a href="#stats">The app</a><a href="#loop">Afford it</a><a href="/demo/">Interactive demo</a><a href="#cta">Waitlist</a></nav>
   <span class="f-right">Built in Los Angeles</span>
   <p class="f-copy">© 2026 Paevos. All rights reserved.</p>
 </footer>
@@ -433,6 +559,19 @@ function mount(){
 }
 mount();
 
+
+/* ---------- app preview screen picker ---------- */
+const demoFrame = document.getElementById('demoFrame');
+const demoStill = document.getElementById('demoStill');
+const screenNames = {home:'Home',activity:'Activity',budget:'Budget',goals:'Goals',ask:'Ask'};
+document.querySelectorAll('.screen-choice').forEach(button => button.addEventListener('click', () => {
+  const screen = button.dataset.screen;
+  document.querySelectorAll('.screen-choice').forEach(choice => choice.classList.toggle('active', choice === button));
+  demoFrame.src = '/demo/green-directions/?direction=forest&dark=accent&theme=dark&embed=1&tab=' + screen;
+  demoStill.src = '/assets/app/' + screen + '.png';
+  demoStill.alt = 'Paevos ' + screenNames[screen] + ' screen';
+}));
+
 /* ---------- split words ---------- */
 function split(el){
   [...el.childNodes].forEach(n => {
@@ -458,7 +597,7 @@ for (let i = 0; i < 70; i++){
   if (i % 3 === 0){ c.setAttribute('class','twinkle'); c.style.animationDelay = rand(0,3).toFixed(2) + 's'; }
   stars.appendChild(c);
 }
-const petals = document.getElementById('petals'), pc = ['#53C6A2','#FFFDFC','#8FD5BF','#53C6A2'];
+const petals = document.getElementById('petals'), pc = ['#FFFFFF','#BDBDBD','#8A8A8A','#FFFFFF'];
 for (let i = 0; i < 18; i++){
   const p = document.createElement('span'); p.className = 'petal';
   p.style.left = rand(0,100) + '%'; p.style.background = pc[i % pc.length];
@@ -469,19 +608,11 @@ for (let i = 0; i < 18; i++){
 }
 
 /* ---------- graceful fallback if libraries fail ---------- */
-function setCounters(p){
-  document.querySelectorAll('#cards b').forEach(b => {
-    b.innerHTML = b.dataset.pre + (b.dataset.to * p).toFixed(b.dataset.dec) + b.dataset.suf;
-  });
-}
-const panels = [...document.querySelectorAll('.panel')];
-function activate(p){ panels.forEach(x => x.classList.toggle('is-active', x === p)); }
 if (!window.gsap || !window.ScrollTrigger){
   document.body.classList.remove('intro');
   const bd = document.querySelector('.backdrop'); if (bd) bd.remove();
-  setCounters(1);
-  document.getElementById('trend').style.strokeDashoffset = 0; document.getElementById('trendDot').style.opacity = 1;
-  if (innerWidth > 760) panels.forEach(p => { ['mouseenter','focus','click'].forEach(ev => p.addEventListener(ev, () => activate(p))); });
+  document.getElementById('trend').style.strokeDashoffset = 0;
+  document.getElementById('trendDot').style.opacity = 1;
   return;
 }
 
@@ -558,11 +689,8 @@ if (reduce){
 /* ---------- scroll ---------- */
 function setupScroll(){
   if (reduce){
-    setCounters(1);
     gsap.set('#trend', {strokeDashoffset:0}); gsap.set('#trendDot', {opacity:1});
-    gsap.set('#stack', {yPercent:0});
     gsap.set(['#fTop','#fBot'], {strokeDashoffset:0}); gsap.set('#fRing', {strokeDashoffset:0}); gsap.set('.fdot', {opacity:0});
-    if (innerWidth > 760) panels.forEach(p => { ['mouseenter','focus','click'].forEach(ev => p.addEventListener(ev, () => activate(p))); });
     return;
   }
 
@@ -574,34 +702,14 @@ function setupScroll(){
   });
 
   gsap.utils.toArray('.reveal').forEach(el => gsap.from(el, {opacity:0, y:16, duration:.8, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 85%'}}));
-  ['#stats','#loop','#cta'].forEach(sec => document.querySelectorAll(sec + ' .split').forEach(h => {
+  ['#stats','#loop','#more','#cta'].forEach(sec => document.querySelectorAll(sec + ' .split').forEach(h => {
     gsap.from(h.querySelectorAll('.w'), {opacity:0, y:22, filter:'blur(8px)', duration:.9, stagger:.06, ease:'power3.out', scrollTrigger:{trigger:h, start:'top 80%'}});
   }));
 
-  const mm = gsap.matchMedia();
-  mm.add('(min-width:901px)', () => {
-    gsap.from('.card', {y:40, opacity:0, stagger:.08, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'#cards', start:'top 70%'}});
-    const proxy = {p:0};
-    gsap.timeline({scrollTrigger:{trigger:'#stats', start:'top top', end:'+=120%', pin:true, scrub:1}})
-      .to(proxy, {p:1, ease:'none', onUpdate:() => setCounters(proxy.p)}, 0)
-      .fromTo('#stack', {yPercent:95}, {yPercent:22, ease:'none'}, 0);
-  });
-  mm.add('(max-width:900px)', () => {
-    gsap.from('.card', {y:30, opacity:0, stagger:.08, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'#cards', start:'top 85%'}});
-    const proxy = {p:0};
-    gsap.to(proxy, {p:1, duration:2, ease:'power2.out', onUpdate:() => setCounters(proxy.p), scrollTrigger:{trigger:'#cards', start:'top 80%'}});
-    gsap.fromTo('#stack', {yPercent:40}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'#stats', start:'top bottom', end:'bottom bottom', scrub:true}});
-  });
-  mm.add('(min-width:761px)', () => {
-    const handlers = [];
-    panels.forEach(p => ['mouseenter','focus','click'].forEach(ev => { const h = () => activate(p); p.addEventListener(ev, h); handlers.push([p, ev, h]); }));
-    gsap.from('.panel-in', {y:120, opacity:0, duration:1.1, stagger:.12, ease:'power3.out', scrollTrigger:{trigger:'#loop', start:'top 60%'}});
-    gsap.to('.loop-cloud', {x:60, ease:'none', scrollTrigger:{trigger:'#loop', start:'top bottom', end:'bottom top', scrub:true}});
-    return () => handlers.forEach(([p, ev, h]) => p.removeEventListener(ev, h));
-  });
-  mm.add('(max-width:760px)', () => {
-    panels.forEach(p => gsap.from(p.children[0], {y:40, opacity:0, duration:.8, ease:'power3.out', scrollTrigger:{trigger:p, start:'top 90%'}}));
-  });
+  gsap.from('.showcase-visual .demo-device', {y:70, rotate:3, opacity:0, duration:1.2, ease:'power3.out', scrollTrigger:{trigger:'#stats', start:'top 65%'}});
+  gsap.from('.screen-choice', {y:20, opacity:0, stagger:.08, duration:.65, ease:'power3.out', scrollTrigger:{trigger:'.screen-picker', start:'top 80%'}});
+  gsap.from('.afford-steps > div', {x:32, opacity:0, stagger:.12, duration:.8, ease:'power3.out', scrollTrigger:{trigger:'.afford-steps', start:'top 75%'}});
+  gsap.from('.tile-screen img', {y:45, duration:1.1, stagger:.12, ease:'power3.out', scrollTrigger:{trigger:'.tiles', start:'top 78%'}});
 
   gsap.fromTo('#ctaImg', {yPercent:-12}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'#cta', start:'top bottom', end:'bottom bottom', scrub:true}});
   gsap.from('#ctaCard', {y:80, scale:.94, opacity:0, filter:'blur(10px)', duration:1.2, ease:'power3.out', clearProps:'filter', scrollTrigger:{trigger:'#cta', start:'top 60%'}});

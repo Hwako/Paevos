@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paevos">
+<meta name="theme-color" content="#000000">
+<title>Paevos · Interactive app demo</title>
+<link rel="stylesheet" href="base.css?v=transaction-add3"><link rel="stylesheet" href="premium.css?v=green-five1">
+</head>
+<body>
+<aside class="note">
+  <div class="brand">paevos</div>
+  <h1>Five ways to use green</h1>
+  <p>Same app, five color treatments. Switch directions here and explore the tabs on the phone.</p>
+  <div class="direction-list">
+    <a href="?direction=progress&amp;dark=accent&amp;theme=dark">01 <span>Progress green</span></a>
+    <a href="?direction=forest&amp;dark=accent&amp;theme=dark">02 <span>Forest surfaces</span></a>
+    <a href="?direction=active&amp;dark=accent&amp;theme=dark">03 <span>Active states</span></a>
+    <a href="?direction=details&amp;dark=accent&amp;theme=dark">04 <span>Subtle details</span></a>
+    <a href="?direction=paired&amp;dark=accent&amp;theme=light">05 <span>Light &amp; dark pairing</span></a>
+  </div>
+  <button class="theme-switch" data-ext="theme">Switch light / dark</button>
+  <small>Interactive preview · illustrative data</small>
+</aside>
+<section class="phone" id="phone" aria-label="Paevos prototype">
+  <div class="status" aria-hidden="true"><span>10:44</span><div class="island"></div><span class="status-icons"><svg viewBox="0 0 20 14"><path d="M1 10h3v4H1zm5-3h3v7H6zm5-3h3v10h-3zm5-3h3v13h-3z"/></svg><svg viewBox="0 0 18 14"><path d="M1 4a12 12 0 0 1 16 0l-2 2a9 9 0 0 0-12 0zm3 4a7 7 0 0 1 10 0l-2 2a4 4 0 0 0-6 0zm3 4a3 3 0 0 1 4 0l-2 2z"/></svg><svg viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="3" y="3" width="19" height="8" rx="1.5"/><path d="M26 5h2v4h-2z" opacity=".5"/></svg></span></div>
+  <div class="stack" id="stack"><div class="page" id="base"></div></div>
+  <div class="navfade"></div>
+  <form class="composer" id="composer" style="display:none"><input placeholder="Ask anything about your money" aria-label="Ask"><button aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+  <nav class="tabbar" aria-label="Main">
+    <button class="tab" data-tab="home"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Home</button>
+    <button class="tab" data-tab="activity"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg>Activity</button>
+    <button class="tab" data-tab="budget"><svg class="i" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 14h4M16 7h4"/></svg>Budget</button>
+    <button class="tab" data-tab="goals"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Goals</button>
+  </nav>
+  <button class="askbtn" data-tab="ask"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="7" rx="3.5"/><rect x="5" y="13" width="14" height="7" rx="3.5"/></svg>Ask</button>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="home-ind"></div>
+</section>
+<script src="app.js?v=green-five1"></script><script>if(new URLSearchParams(location.search).has("settings"))window.PaevosMint.openSheet("settings");</script>
+</body>
+</html>
