@@ -348,7 +348,7 @@ body{color:var(--ink)}
 .cloud,.hero-media,.hero-glass{display:none!important}
 .hero-copy{top:26%;left:6vw;width:51%;z-index:5}
 .hero-kicker{color:#b0cab7;font-size:11px;margin-bottom:25px}
-#heroTitle{font-size:clamp(56px,5.7vw,92px);font-weight:400;line-height:1.03;letter-spacing:-.052em;color:#f1f5ef}
+#heroTitle{font-size:clamp(56px,5.7vw,92px);font-weight:400;line-height:1.03;letter-spacing:-.04em;color:#f1f5ef}
 #heroTitle em{font-style:normal;font-weight:400;color:#bfd8c4}
 .hero-sub{font-size:17px;line-height:1.56;max-width:47ch;color:#a6b4a8;margin-top:26px}
 .hero-form{margin-top:30px}
@@ -369,6 +369,7 @@ body{color:var(--ink)}
 .demo-link{color:#d5e8d8}
 .demo-link:hover{color:#a5c9ad}
 .sample-note{color:#879e8b}
+.sample-note{font-size:12px;line-height:1.5}
 .showcase-orbit{background:radial-gradient(circle,rgba(41,73,48,.6) 0,rgba(27,43,30,.31) 50%,transparent 74%)}
 .device-caption{color:#8fa794}
 .afford-story{background:#121c15;border-top:1px solid #294031}
@@ -394,6 +395,7 @@ body{color:var(--ink)}
 .cta-card .join input[type=email]{color:#102018}
 .cta-card .join .btn{background:#1d3022;color:#eff7f0;border-color:#1d3022}
 .cta-card .join .btn:hover{background:#34563c}
+.join:focus-within{box-shadow:0 0 0 2px #bcd8c3,0 16px 35px rgba(0,0,0,.25)}
 .formnote{color:#91a595}
 .done{background:#1b2b1e;color:#b7c7b9;box-shadow:0 0 0 1px #3c5641}
 .done b{color:#f3f7f2}
@@ -474,7 +476,6 @@ footer .f-right,footer .f-copy{color:#708475}
   <div class="cloud cloud-r" data-par="-90" aria-hidden="true"><svg class="cloud-svg drift-b" viewBox="0 0 440 150" style="transform-origin:center"><g transform="translate(440 0) scale(-1 1)"><use href="#cloud"/></g></svg></div>
 
   <div class="hero-copy" id="heroCopy">
-    <span class="hero-kicker">Paevos / Your money assistant</span>
     <h1 id="heroTitle" class="split">Know what you have.<br><em>Know what’s next.</em></h1>
     <p class="hero-sub" id="heroSub">Your accounts, spending, bills, and goals in one clear place. See whether a purchase fits your life before you make it.</p>
     <div class="hero-form" id="heroForm"><a class="btn" href="#stats">Explore the app <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#cta">Get early access</a></div>
@@ -508,7 +509,6 @@ footer .f-right,footer .f-copy{color:#708475}
 
 <section class="app-showcase" id="stats">
   <div class="showcase-copy">
-    <span class="pill reveal">A real look inside</span>
     <h2 class="h2 split">One place to see<br><em>the whole picture.</em></h2>
     <p class="showcase-intro reveal">This is the Paevos app design. Explore the same Home, Activity, Budget, Goals, and Ask screens we’re building for iPhone.</p>
     <div class="screen-picker" role="group" aria-label="Choose an app screen">
@@ -532,9 +532,8 @@ footer .f-right,footer .f-copy{color:#708475}
   <div class="afford-glow" aria-hidden="true"></div>
   <div class="afford-screen reveal"><img src="/assets/app/afford.png" alt="Paevos Afford it screen, with a purchase amount and options to protect bills and budget" width="390" height="844"></div>
   <div class="afford-copy">
-    <span class="pill reveal">Afford it</span>
     <h2 class="h2 split">Before you buy,<br><em>see what’s left.</em></h2>
-    <p class="reveal">Enter a price. Paevos checks your available cash against upcoming bills, the rest of your budget, and the buffer you want to keep.</p>
+    <p class="reveal">With Afford it, enter a price. Paevos checks your available cash against upcoming bills, the rest of your budget, and the buffer you want to keep.</p>
     <div class="afford-steps">
       <div><span>01</span><p><b>Set the amount</b>Type exactly what you’re thinking of spending.</p></div>
       <div><span>02</span><p><b>Keep essentials covered</b>Include bills, budget, and your own safety buffer.</p></div>
@@ -546,25 +545,21 @@ footer .f-right,footer .f-copy{color:#708475}
 
 <section class="more" id="more">
   <div class="more-head">
-    <span class="pill reveal">Budget, goals, Ask</span>
-    <h2 class="h2 split">Clarity for every<br><em>money decision.</em></h2>
+    <h2 class="h2 split">More clarity for<br><em>every money decision.</em></h2>
   </div>
   <div class="tiles">
     <div class="tile reveal">
-      <span class="lab">Budget</span>
-      <h3>See what's left</h3>
+      <h3>Budget: see what's left</h3>
       <p>Set category amounts and see what remains as spending comes in from your connected accounts.</p>
       <div class="tile-screen"><img src="/assets/app/budget.png" alt="Paevos Budget screen" width="390" height="844"></div>
     </div>
     <div class="tile reveal">
-      <span class="lab">Goals</span>
-      <h3>Save and pay down, side by side</h3>
+      <h3>Goals: save and pay down</h3>
       <p>An emergency fund, a trip, a credit card. See progress toward savings goals and debt payoff in one place.</p>
       <div class="tile-screen"><img src="/assets/app/goals.png" alt="Paevos Goals screen" width="390" height="844"></div>
     </div>
     <div class="tile reveal">
-      <span class="lab">Ask</span>
-      <h3>What's on your mind?</h3>
+      <h3>Ask: what's on your mind?</h3>
       <p>Ask what’s coming up, where your money went, or whether a purchase fits. Paevos grounds its answers in your numbers.</p>
       <div class="tile-screen"><img src="/assets/app/ask.png" alt="Paevos Ask screen" width="390" height="844"></div>
     </div>
@@ -597,7 +592,6 @@ footer .f-right,footer .f-copy{color:#708475}
   </div>
   <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="cta-card" id="ctaCard">
-    <span class="pill">Early access</span>
     <h2 class="h2 split">Feel good about<br><em>your money.</em></h2>
     <p class="reveal">Join the waitlist for launch updates and early access to Paevos on iPhone.</p>
     <div class="joinslot reveal" data-slot="final"></div>
@@ -605,14 +599,7 @@ footer .f-right,footer .f-copy{color:#708475}
 </section>
 
 <footer id="footer">
-  <svg class="f-logo" viewBox="0 0 80 80" aria-label="Paevos">
-    <rect id="fRing" x="4" y="4" width="72" height="72" rx="18" fill="none" stroke="#FFF" stroke-width="2.4" stroke-dasharray="270" stroke-dashoffset="270"/>
-    <circle class="fdot" cx="22" cy="40" r="4.5" fill="#FFF"/>
-    <circle class="fdot" cx="40" cy="40" r="4.5" fill="#FFF"/>
-    <circle class="fdot" cx="58" cy="40" r="4.5" fill="#FFF"/>
-    <path id="fTop" d="M37 32 H55" fill="none" stroke="#A6A6A6" stroke-width="10" stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18"/>
-    <path id="fBot" d="M26 48 H44" fill="none" stroke="#FFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="18" stroke-dashoffset="18"/>
-  </svg>
+  <svg class="f-logo" viewBox="0 0 1024 1024" role="img" aria-label="Paevos logo"><rect width="1024" height="1024" rx="230" fill="#000"/><rect x="348" y="340" width="443" height="147" rx="73.5" fill="#A6A6A6"/><rect x="233" y="537" width="443" height="147" rx="73.5" fill="#FFF"/></svg>
   <nav class="f-links" aria-label="Footer"><a href="#stats">The app</a><a href="#loop">Afford it</a><a href="/demo/">Interactive demo</a><a href="#cta">Waitlist</a></nav>
   <span class="f-right">Built in Los Angeles</span>
   <p class="f-copy">© 2026 Paevos. All rights reserved.</p>
@@ -683,13 +670,20 @@ mount();
 const demoFrame = document.getElementById('demoFrame');
 const demoStill = document.getElementById('demoStill');
 const screenNames = {home:'Home',activity:'Activity',budget:'Budget',goals:'Goals',ask:'Ask'};
-document.querySelectorAll('.screen-choice').forEach(button => button.addEventListener('click', () => {
+document.querySelectorAll('.screen-choice').forEach(button => {
+  button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
+  button.addEventListener('click', () => {
   const screen = button.dataset.screen;
-  document.querySelectorAll('.screen-choice').forEach(choice => choice.classList.toggle('active', choice === button));
+  document.querySelectorAll('.screen-choice').forEach(choice => {
+    const active = choice === button;
+    choice.classList.toggle('active', active);
+    choice.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
   demoFrame.src = '/demo/green-directions/?direction=forest&dark=accent&theme=dark&embed=1&tab=' + screen;
   demoStill.src = '/assets/app/' + screen + '.png';
   demoStill.alt = 'Paevos ' + screenNames[screen] + ' screen';
-}));
+  });
+});
 
 /* ---------- split words ---------- */
 function split(el){
@@ -786,7 +780,7 @@ function finishIntro(){
   if (lenis) lenis.start();
   setupScroll();
 }
-if (reduce){
+if (reduce || isMobile){
   finishIntro();
 } else {
   if (lenis) lenis.stop();
@@ -806,7 +800,6 @@ if (reduce){
 function setupScroll(){
   if (reduce){
     gsap.set('#trend', {strokeDashoffset:0}); gsap.set('#trendDot', {opacity:1});
-    gsap.set(['#fTop','#fBot'], {strokeDashoffset:0}); gsap.set('#fRing', {strokeDashoffset:0}); gsap.set('.fdot', {opacity:0});
     return;
   }
 
@@ -829,15 +822,6 @@ function setupScroll(){
 
   gsap.fromTo('#ctaImg', {yPercent:-12}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'#cta', start:'top bottom', end:'bottom bottom', scrub:true}});
   gsap.from('#ctaCard', {y:80, scale:.94, opacity:0, filter:'blur(10px)', duration:1.2, ease:'power3.out', clearProps:'filter', scrollTrigger:{trigger:'#cta', start:'top 60%'}});
-
-  const dots = gsap.utils.toArray('.fdot');
-  gsap.timeline({scrollTrigger:{trigger:'#footer', start:'top 92%'}})
-    .to(dots, {y:-8, duration:.25, stagger:.08, yoyo:true, repeat:3, ease:'sine.inOut'})
-    .to(dots, {attr:{cx:40, cy:40}, duration:.45, ease:'power3.inOut'})
-    .to(dots, {opacity:0, duration:.15})
-    .to('#fBot', {strokeDashoffset:0, duration:.5, ease:'power3.out'}, '-=.05')
-    .to('#fTop', {strokeDashoffset:0, duration:.5, ease:'power3.out'}, '-=.3')
-    .to('#fRing', {strokeDashoffset:0, duration:.9, ease:'power2.inOut'}, '-=.3');
 
   ScrollTrigger.refresh();
 }
