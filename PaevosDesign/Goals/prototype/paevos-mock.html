@@ -1,0 +1,556 @@
+<title>Paevos Mock</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap">
+<style>
+/* Layout: one phone-sized app centered on a mint wash. Full screen on a phone, framed on a desktop. */
+:root {
+  --forest: #0E3B33; --ink: #0F2F2A; --ink2: #6C8079; --lime: #B7DE8A; --gold: #C9A25D; --goldText: #9A7633;
+  --pos: #2F7A55; --warn: #F0D9A6; --hair: rgba(15,47,42,0.14); --track: rgba(15,47,42,0.1);
+  --page: linear-gradient(170deg, #F1F7EE, #E4EFE2 45%, #D6E5D6);
+  --fgrad: linear-gradient(160deg, #15493E 0%, #0B3029 55%, #08251F 100%);
+  --bg: #DCE9DA; --font: Outfit, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --num: "tnum" 1, "lnum" 1;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; letter-spacing: inherit; }
+#stage { height: 100%; display: flex; align-items: center; justify-content: center; }
+#phone { position: relative; width: 390px; height: min(844px, 100%); max-width: 100%; overflow: hidden; background: var(--page); font-feature-settings: var(--num); isolation: isolate; }
+@media (min-width: 520px) and (min-height: 700px) {
+  #phone { border-radius: 46px; box-shadow: 0 0 0 10px #0B1F1B, 0 0 0 11px rgba(255,255,255,0.12), 0 40px 80px -30px rgba(10,46,40,0.6); }
+}
+#phone:before { content: ""; position: absolute; left: -90px; top: -60px; width: 360px; height: 360px; background: radial-gradient(closest-side, rgba(255,255,255,0.7), rgba(255,255,255,0)); z-index: 0; pointer-events: none; }
+.layer { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; background: var(--page); z-index: 1; scrollbar-width: none; }
+.layer::-webkit-scrollbar { display: none; }
+.layer.base { background: transparent; }
+.layer.push { z-index: 5; transform: translateX(100%); transition: transform .35s cubic-bezier(.32,.72,0,1); box-shadow: -20px 0 40px -20px rgba(10,46,40,.35); }
+.layer.push.in { transform: translateX(0); }
+.pad { padding-bottom: 140px; }
+.top { height: 54px; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 24px 0; height: 62px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 500; letter-spacing: -0.03em; }
+.rbtn { width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.8); box-shadow: 0 0 0 0.5px rgba(15,47,42,0.1), 0 6px 14px -8px rgba(15,47,42,0.4); display: flex; align-items: center; justify-content: center; }
+h1.t { margin: 8px 24px 0; font-size: 40px; font-weight: 200; letter-spacing: -0.045em; line-height: 1.1; }
+.sub { margin: 4px 24px 0; font-size: 15px; color: var(--ink2); }
+.num { font-feature-settings: var(--num); }
+.hero { position: relative; overflow: hidden; margin: 14px 18px 0; border-radius: 34px; background: var(--fgrad); color: #fff; box-shadow: inset 0 0 0 1px rgba(201,162,93,0.55), 0 22px 34px -22px rgba(10,46,40,0.7); padding: 22px 24px 20px; }
+.hero:before { content: ""; position: absolute; left: 170px; top: 20px; width: 300px; height: 260px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0)); transform: skewX(-12deg); pointer-events: none; }
+.hero > * { position: relative; }
+.hero .lab { font-size: 14px; color: rgba(255,255,255,0.7); }
+.big { font-size: 46px; font-weight: 200; letter-spacing: -0.045em; line-height: 1.05; }
+.card { margin: 10px 18px 0; padding: 18px 20px 16px; border-radius: 28px; background: rgba(255,255,255,0.74); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.9), 0 0 0 0.5px rgba(15,47,42,0.1), 0 18px 32px -20px rgba(15,47,42,0.38); }
+.card.hot { box-shadow: inset 0 0 0 1.5px var(--gold), 0 18px 32px -20px rgba(15,47,42,0.38); }
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 26px 0; }
+.sec b { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.sec button { font-size: 14px; font-weight: 500; color: var(--forest); }
+.seg { margin: 16px 18px 0; display: flex; padding: 4px; border-radius: 22px; background: rgba(15,47,42,0.08); position: relative; }
+.seg button { flex: 1; height: 38px; border-radius: 19px; font-size: 14px; color: var(--ink2); position: relative; z-index: 1; transition: color .2s; }
+.seg button.on { color: var(--ink); font-weight: 500; }
+.seg i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 19px; background: #fff; box-shadow: 0 4px 10px -6px rgba(15,47,42,0.45); transition: transform .35s cubic-bezier(.3,1.15,.5,1); }
+.tog { display: flex; padding: 3px; border-radius: 15px; background: rgba(255,255,255,0.12); font-size: 12.5px; }
+.tog button { height: 26px; padding: 0 11px; border-radius: 13px; color: rgba(255,255,255,0.75); }
+.tog button.on { background: rgba(255,255,255,0.95); color: var(--ink); font-weight: 500; }
+.stats { margin-top: 16px; padding-top: 14px; border-top: 0.5px solid rgba(255,255,255,0.16); display: flex; }
+.stats div { flex: 1; font-size: 20px; font-weight: 300; letter-spacing: -0.03em; }
+.stats small { display: block; margin-top: 1px; font-size: 12px; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.62); }
+.row { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 0.5px solid var(--hair); width: 100%; text-align: left; }
+.row.first { border-top: 0; }
+.ico { flex: none; width: 40px; height: 40px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--hair); display: flex; align-items: center; justify-content: center; }
+.row .m { flex: 1; min-width: 0; }
+.row .m b { display: block; font-size: 16.5px; font-weight: 500; letter-spacing: -0.02em; }
+.row .m span { display: block; font-size: 13px; color: var(--ink2); margin-top: 1px; }
+.row .a { font-size: 16.5px; }
+.hbar { margin-top: 9px; display: flex; align-items: center; gap: 10px; }
+.hbar span { width: 84px; font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+.hbar i { flex: 1; height: 10px; border-radius: 5px; background: rgba(15,47,42,0.08); position: relative; }
+.hbar i u { position: absolute; inset: 0 auto 0 0; border-radius: 5px; }
+.hbar em { width: 74px; text-align: right; font-style: normal; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+.split { display: flex; gap: 3px; height: 10px; }
+.split span { border-radius: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 5px; flex: none; }
+.chip { flex: none; height: 34px; padding: 0 15px; border-radius: 17px; font-size: 14px; background: rgba(255,255,255,0.55); box-shadow: inset 0 0 0 1px var(--hair); }
+.chip.on { background: var(--forest); color: #fff; font-weight: 500; box-shadow: none; }
+.chips { display: flex; gap: 8px; padding: 12px 18px 0; overflow-x: auto; scrollbar-width: none; }
+.search { margin: 14px 18px 0; display: flex; gap: 10px; }
+.search label { flex: 1; height: 46px; border-radius: 23px; background: rgba(255,255,255,0.7); box-shadow: inset 0 0 0 1px var(--hair); display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); }
+.search input::placeholder { color: #5E726C; }
+.search .rbtn { width: 46px; height: 46px; border-radius: 23px; background: rgba(255,255,255,0.7); box-shadow: inset 0 0 0 1px var(--hair); }
+.pill { height: 30px; padding: 0 13px; border-radius: 15px; box-shadow: inset 0 0 0 1px rgba(201,162,93,0.7); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #fff; }
+.btn { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 27px; background: var(--forest); color: #fff; font-size: 16px; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(201,162,93,0.5); transition: transform .12s, opacity .12s; }
+.btn:active, .press:active { transform: scale(.98); opacity: .85; }
+.btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+.ctr { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 19px; background: rgba(15,47,42,0.07); }
+.ctr.hot { background: rgba(201,162,93,0.22); }
+.ctr button { width: 32px; height: 32px; border-radius: 16px; background: #fff; box-shadow: 0 3px 8px -4px rgba(15,47,42,0.4); font-size: 19px; font-weight: 300; line-height: 1; }
+.ctr button:active { transform: scale(.94); }
+.ctr span { min-width: 58px; text-align: center; font-size: 16px; font-weight: 500; }
+.slider { margin-top: 16px; position: relative; height: 8px; border-radius: 4px; background: rgba(15,47,42,0.08); touch-action: none; }
+.slider .b, .slider .s { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; }
+.slider .b { background: rgba(15,47,42,0.18); } .hot .slider .b { background: rgba(201,162,93,0.5); }
+.slider .s { background: var(--forest); }
+.slider .h { position: absolute; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1.5px var(--forest), 0 4px 8px -3px rgba(15,47,42,0.5); cursor: grab; touch-action: none; }
+.hot .slider .h { box-shadow: 0 0 0 1.5px var(--gold), 0 4px 8px -3px rgba(15,47,42,0.5); }
+.cap { margin-top: 11px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink2); }
+.cap b { font-weight: 500; color: var(--goldText); }
+.fix .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fix .opts button { height: 34px; padding: 0 14px; border-radius: 17px; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--hair); }
+.fix .opts button.pri { background: var(--forest); color: #fff; font-weight: 500; box-shadow: none; }
+.fix .opts button.gold { box-shadow: inset 0 0 0 1px var(--gold); color: var(--goldText); }
+.collapse { overflow: hidden; transition: max-height .35s cubic-bezier(.2,.7,.2,1), opacity .3s; max-height: 0; opacity: 0; }
+.collapse.open { max-height: 220px; opacity: 1; }
+.actbar { position: absolute; left: 18px; right: 18px; bottom: 28px; z-index: 8; display: flex; gap: 10px; padding: 10px; border-radius: 34px; background: rgba(255,255,255,0.88); box-shadow: 0 0 0 0.5px rgba(15,47,42,0.14), 0 18px 30px -16px rgba(15,47,42,0.5); transform: translateY(140%); transition: transform .3s cubic-bezier(.2,.7,.2,1); backdrop-filter: blur(14px); }
+.actbar.on { transform: none; }
+.actbar .btn { height: 52px; flex: 1; border-radius: 26px; }
+.actbar .btn.ghost { flex: none; width: 110px; }
+.tabbar { position: absolute; left: 24px; right: 24px; bottom: 26px; z-index: 9; height: 64px; border-radius: 32px; background: var(--fgrad); box-shadow: inset 0 0 0 1px rgba(201,162,93,0.3), 0 20px 30px -14px rgba(10,46,40,0.65); display: flex; align-items: center; padding: 9px; gap: 0; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.tabbar.hide { transform: translateY(150%); }
+.tabbar button { flex: 1; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; gap: 8px; color: rgba(255,255,255,0.82); font-size: 15px; font-weight: 500; transition: flex .4s cubic-bezier(.3,1.25,.5,1), background .25s; }
+.tabbar button.on { flex: 2.2; background: #fff; color: var(--ink); box-shadow: 0 0 0 2px rgba(201,162,93,0.65); }
+.tabbar button span { display: none; }
+.tabbar button.on span { display: inline; }
+.scrim { position: absolute; inset: 0; background: rgba(8,37,31,0.42); z-index: 20; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: #F6FAF4; border-radius: 30px 30px 0 0; padding: 10px 24px 28px; transform: translateY(105%); transition: transform .45s cubic-bezier(.32,.72,0,1); max-height: 92%; overflow-y: auto; }
+.sheet.on { transform: none; }
+.grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(15,47,42,0.22); margin: 0 auto 14px; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.keys button { height: 54px; border-radius: 27px; font-size: 24px; font-weight: 300; background: rgba(255,255,255,0.8); box-shadow: inset 0 0 0 1px var(--hair); }
+.keys button:active { background: #fff; transform: scale(.97); }
+.note { margin: 14px 24px 0; padding-left: 14px; border-left: 2px solid var(--gold); font-size: 14px; line-height: 1.45; color: var(--ink2); }
+.field { width: 100%; height: 52px; border-radius: 16px; border: 0; background: rgba(255,255,255,0.85); box-shadow: inset 0 0 0 1px var(--hair); padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); outline: 0; }
+.field:focus { box-shadow: inset 0 0 0 1.5px var(--forest); }
+.sw { width: 50px; height: 30px; border-radius: 15px; background: rgba(15,47,42,0.18); position: relative; flex: none; transition: background .25s ease-in-out; }
+.sw i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform .25s ease-in-out; }
+.sw.on { background: var(--forest); } .sw.on i { transform: translateX(20px); }
+.toast { position: absolute; left: 50%; bottom: 104px; z-index: 30; transform: translate(-50%, 20px); opacity: 0; padding: 11px 18px; border-radius: 22px; background: var(--forest); color: #fff; font-size: 14px; white-space: nowrap; transition: .3s; pointer-events: none; box-shadow: 0 10px 24px -10px rgba(10,46,40,.7); max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.bub { max-width: 82%; padding: 12px 16px; border-radius: 22px; font-size: 15.5px; line-height: 1.45; animation: up .35s cubic-bezier(.2,.7,.2,1); }
+.bub.me { align-self: flex-end; background: var(--forest); color: #fff; border-bottom-right-radius: 8px; }
+.bub.ai { align-self: flex-start; background: rgba(255,255,255,0.85); box-shadow: inset 0 0 0 1px var(--hair); border-bottom-left-radius: 8px; }
+.typing { display: inline-flex; gap: 4px; } .typing i { width: 6px; height: 6px; border-radius: 3px; background: var(--ink2); animation: bl 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bl { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.fade { animation: up .5s cubic-bezier(.2,.7,.2,1) both; }
+.composer { position: absolute; left: 18px; right: 18px; bottom: 104px; z-index: 6; display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 18px; border-radius: 30px; background: rgba(255,255,255,0.9); box-shadow: 0 0 0 0.5px rgba(15,47,42,0.14), 0 14px 26px -14px rgba(15,47,42,0.5); }
+.composer input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); height: 44px; }
+.composer button { width: 44px; height: 44px; border-radius: 22px; background: var(--forest); display: flex; align-items: center; justify-content: center; }
+.daycard { padding-bottom: 4px; }
+.dhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.dhead span { font-size: 13.5px; font-weight: 400; color: var(--ink2); }
+.ring { position: relative; flex: none; display: flex; align-items: center; justify-content: center; }
+.ring b { position: absolute; font-weight: 300; letter-spacing: -0.02em; }
+.dash { margin: 12px 18px 0; height: 64px; border-radius: 28px; box-shadow: inset 0 0 0 1.5px rgba(15,47,42,0.2); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 500; color: var(--forest); width: calc(100% - 36px); }
+.hint { margin: 14px 24px 0; font-size: 12.5px; line-height: 1.45; color: var(--ink2); }
+.tag { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 17px; background: rgba(255,255,255,0.75); box-shadow: inset 0 0 0 1px var(--hair); font-size: 14px; }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *:before { animation-duration: .01s !important; transition-duration: .01s !important; } }
+</style>
+
+<div id="stage"><div id="phone" aria-live="polite">
+  <div class="layer base" id="base"></div>
+  <div class="tabbar" id="tabbar" role="tablist"></div>
+  <div class="actbar" id="actbar"><button class="btn ghost press" id="undoBtn">Undo</button><button class="btn press" id="saveBtn">Save changes</button></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast"></div>
+</div></div>
+
+<script>
+(function () {
+'use strict';
+/* ---------- helpers ---------- */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var fmt = function (n) { return '$' + Math.abs(Math.round(n)).toLocaleString('en-US'); };
+var fmt2 = function (n) { return (n < 0 ? '−' : '') + '$' + Math.abs(n).toFixed(2); };
+var I = {
+  home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  ask: '<ellipse cx="12" cy="8" rx="5.5" ry="3"/><ellipse cx="12" cy="16" rx="5.5" ry="3"/>',
+  act: '<path d="M5 8h14M5 12h14M5 16h9"/>',
+  goal: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',
+  menu: '<path d="M6 9.5h12M9 14.5h9"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', send: '<path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/>',
+  Dining: '<path d="M7 4v7a2 2 0 0 0 2 2v7M11 4v7M7 8h4M16 4c-1.5 1-2 3-2 5s1 3 2 3v8"/>',
+  Groceries: '<path d="M4 5h2l2 10h9l2-7H7"/><circle cx="9" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/>',
+  Shopping: '<path d="M6 8h12l-1 11H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  Transport: '<path d="M5 15V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M5 15h14M5 15v2M19 15v2"/><circle cx="8.5" cy="12" r=".8"/><circle cx="15.5" cy="12" r=".8"/>',
+  Other: '<circle cx="6.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="17.5" cy="12" r="1.3"/>',
+  Bills: '<path d="M6 4h12v16l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h6"/>',
+  shield: '<path d="M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7z"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20h4"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  user: '<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/>', bank: '<path d="M4 10l8-5 8 5M6 10v7M10 10v7M14 10v7M18 10v7M4 19h16"/>'
+};
+var ic = function (n, size, color, sw) { return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + (sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; };
+var coin = '<svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><ellipse cx="15" cy="7" rx="11" ry="5.5" fill="#C9A25D"/><ellipse cx="15" cy="17" rx="11" ry="5.5" fill="#53C6A2"/></svg>';
+var PAL = { Groceries: '#2F7A55', Dining: '#7CC3A0', Shopping: '#B7DE8A', Transport: '#E3C58A', Other: '#9FB8AE', 'Goals and buffer': '#C9A25D' };
+
+/* ---------- data ---------- */
+var TX = [
+  { id: 1, day: 'Thu, Nov 12', name: 'Starbucks', cat: 'Dining', amt: 12.00, st: 'Pending', acct: 'Card ••4821', note: '' },
+  { id: 2, day: 'Thu, Nov 12', name: 'Ralphs', cat: 'Groceries', amt: 38.20, st: 'Posted', acct: 'Card ••4821', note: '' },
+  { id: 3, day: 'Wed, Nov 11', name: 'Chipotle', cat: 'Dining', amt: 18.40, st: 'Posted', acct: 'Card ••0937', note: '' },
+  { id: 4, day: 'Tue, Nov 10', name: 'Whole Foods', cat: 'Groceries', amt: 76.10, st: 'Posted', acct: 'Card ••4821', note: '' },
+  { id: 5, day: 'Tue, Nov 10', name: 'Metro', cat: 'Transport', amt: 6.00, st: 'Posted', acct: 'Checking ••2210', note: '' },
+  { id: 6, day: 'Mon, Nov 9', name: 'Target', cat: 'Shopping', amt: 21.60, st: 'Posted', acct: 'Card ••0937', note: '' },
+  { id: 7, day: 'Sun, Nov 8', name: 'The jacket', cat: 'Shopping', amt: 120.00, st: 'Posted', acct: 'Card ••4821', note: 'Birthday gift' },
+  { id: 8, day: 'Sun, Nov 8', name: "Trader Joe's", cat: 'Groceries', amt: 44.00, st: 'Posted', acct: 'Card ••4821', note: '' }
+];
+var DAY = [38, 12, 64, 20, 76, 6, 52, 164, 22, 82, 18, 50];
+var PACE = 1600 / 30;
+var CATS = ['Groceries', 'Dining', 'Shopping', 'Transport', 'Other'];
+var SPENT = { Groceries: 238, Dining: 126, Shopping: 112, Transport: 46, Other: 82 };
+var USUAL = { Groceries: 202, Dining: 152, Shopping: 128, Transport: 58, Other: 96 };
+var BILLS = [
+  { n: 'Car insurance', d: 'Fri, Nov 13', a: 142, s: 'Checking ••2210', g: 'shield' },
+  { n: 'Spotify', d: 'Sun, Nov 15', a: 12, s: 'Card ••0937', g: 'Bills' },
+  { n: 'Phone', d: 'Tue, Nov 17', a: 58, s: 'Checking ••2210', g: 'Bills' },
+  { n: 'Card ••4821', d: 'Fri, Nov 20', a: 250, s: 'Payment due', g: 'bank' },
+  { n: 'Card ••0937', d: 'Mon, Nov 23', a: 180, s: 'Payment due', g: 'bank' }
+];
+var S = {
+  tab: 'home', act: 'insights', chart: 'daily', filter: 'All', q: '', stack: [],
+  plan: 1600, rows: { Groceries: 450, Dining: 300, Shopping: 250, Transport: 200, Other: 190, 'Goals and buffer': 210 },
+  goals: [
+    { id: 'ef', name: 'Emergency fund', saved: 2490, target: 5000, monthly: 120 },
+    { id: 'jp', name: 'Trip to Japan', saved: 620, target: 1800, monthly: 90 }
+  ],
+  alerts: { pay: true, over: true, weekly: false }, chat: [], thread: false
+};
+S.saved = { plan: S.plan, rows: Object.assign({}, S.rows) };
+
+/* ---------- toast, sheet ---------- */
+var tt;
+function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { e.classList.remove('on'); }, 1900); }
+function openSheet(html, after) { $('#sheet').innerHTML = '<div class="grab"></div>' + html; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $('#tabbar').classList.add('hide'); if (after) after(); }
+function closeSheet() { $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); setTimeout(syncChrome, 50); }
+$('#scrim').addEventListener('click', closeSheet);
+
+/* ---------- navigation ---------- */
+var TABS = [['home', 'Home', 'home'], ['ask', 'Ask', 'ask'], ['act', 'Activity', 'act'], ['goals', 'Goals', 'goal']];
+function drawTabs() {
+  $('#tabbar').innerHTML = TABS.map(function (t) { return '<button role="tab" data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '" aria-label="' + t[1] + '">' + ic(t[2], 22, 'currentColor', 1.7) + '<span>' + t[1] + '</span></button>'; }).join('');
+}
+$('#tabbar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setTab(b.dataset.tab); });
+function setTab(t) {
+  if (t === S.tab && !S.stack.length) { $('#base').scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  clearStack(); S.tab = t; drawTabs(); renderBase();
+}
+function clearStack() { $$('.layer.push').forEach(function (l) { l.remove(); }); S.stack = []; }
+function push(name, p) {
+  var l = document.createElement('div'); l.className = 'layer push'; l.dataset.name = name; $('#phone').appendChild(l);
+  S.stack.push({ name: name, p: p || {}, el: l }); renderLayer(S.stack[S.stack.length - 1]);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { l.classList.add('in'); }); });
+  syncChrome();
+}
+function pop() {
+  var top = S.stack.pop(); if (!top) return; top.el.classList.remove('in');
+  setTimeout(function () { top.el.remove(); }, 360); refreshTop(); syncChrome();
+}
+function syncChrome() {
+  var dirty = isDirty(); var sheetOn = $('#sheet').classList.contains('on');
+  $('#actbar').classList.toggle('on', dirty && S.tab === 'act' && S.act === 'budgets' && !S.stack.length);
+  $('#tabbar').classList.toggle('hide', sheetOn || (dirty && S.tab === 'act' && S.act === 'budgets' && !S.stack.length));
+}
+function renderBase() { var b = $('#base'); b.scrollTop = 0; b.innerHTML = VIEWS[S.tab](); wire(b); if (S.tab === 'act' && S.act === 'budgets') patchBudgets(); syncChrome(); }
+function renderLayer(item) { item.el.innerHTML = PUSH[item.name](item.p); wire(item.el); }
+function refreshTop() {
+  var item = S.stack[S.stack.length - 1];
+  if (item) { var y = item.el.scrollTop; renderLayer(item); item.el.scrollTop = y; }
+  else { var b = $('#base'), y2 = b.scrollTop; renderBase(); b.scrollTop = y2; }
+}
+function wire(root) {
+  $$('[data-go]', root).forEach(function (el) { el.addEventListener('click', function () { var a = el.dataset.go.split(':'); if (a[0] === 'tab') setTab(a[1]); else if (a[0] === 'back') pop(); else push(a[0], a[1] ? { id: a[1] } : {}); }); });
+  $$('[data-toast]', root).forEach(function (el) { el.addEventListener('click', function () { toast(el.dataset.toast); }); });
+}
+
+/* ---------- shared chunks ---------- */
+function bar(back) {
+  return '<div class="top"></div><div class="bar">' + (back ? '<button class="rbtn press" data-go="back" aria-label="Back">' + ic('back', 20) + '</button><span></span>' : '<div class="logo">' + coin + '<span>paevos</span></div><button class="rbtn press" data-go="settings" aria-label="Settings">' + ic('menu', 20) + '</button>') + '</div>';
+}
+function title(t, s) { return '<h1 class="t">' + t + '</h1>' + (s ? '<div class="sub">' + s + '</div>' : ''); }
+function txRow(t, first) {
+  var sub = t.cat + ' • ' + (t.st === 'Pending' ? 'Pending' : t.day.split(',')[0]);
+  return '<button class="row' + (first ? ' first' : '') + ' press" data-go="pay:' + t.id + '"><span class="ico">' + ic(t.cat, 19) + '</span><span class="m"><b>' + t.name + '</b><span>' + sub + '</span></span><span class="a num">' + fmt2(-t.amt) + '</span></button>';
+}
+function ring(pct, size, stroke, color, label) {
+  var r = (size - stroke) / 2, c = 2 * Math.PI * r;
+  return '<span class="ring" style="width:' + size + 'px;height:' + size + 'px"><svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="rgba(15,47,42,0.1)" stroke-width="' + stroke + '"/><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + (c * Math.min(pct, 100) / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>' + (label || '') + '</span>';
+}
+
+/* ---------- charts ---------- */
+function dailyChart() {
+  var W = 306, H = 92, n = 30, slot = (W - 4) / n, bw = slot * 0.62, y = function (v) { return H - v / 190 * H; };
+  var s = '<svg width="100%" viewBox="0 0 ' + W + ' ' + (H + 22) + '" style="display:block;overflow:visible" role="img" aria-label="Daily spending against an even pace of $53 a day">';
+  for (var i = 0; i < n; i++) {
+    var x = i * slot + (slot - bw) / 2;
+    if (i < DAY.length) { var v = DAY[i]; s += '<rect x="' + x.toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (H - y(v)).toFixed(1) + '" rx="2" fill="' + (v > PACE ? '#B7DE8A' : 'rgba(183,222,138,0.36)') + '" style="transform-origin:0 ' + H + 'px;animation:grow .6s ' + (i * 0.02) + 's cubic-bezier(.2,.7,.2,1) both"/>'; }
+    else s += '<rect x="' + x.toFixed(1) + '" y="' + (H - 2) + '" width="' + bw.toFixed(1) + '" height="2" rx="1" fill="rgba(255,255,255,0.18)"/>';
+  }
+  s += '<line x1="0" x2="' + W + '" y1="' + y(PACE) + '" y2="' + y(PACE) + '" stroke="#C9A25D" stroke-dasharray="3 3"/><text x="' + (13.5 * slot) + '" y="' + (y(PACE) - 6) + '" fill="#E3C58A" font-size="10" font-weight="500">Even pace, $53 a day</text>';
+  s += '<text x="' + (7 * slot + slot / 2) + '" y="' + (y(164) - 5) + '" fill="#fff" font-size="10.5" font-weight="500" text-anchor="middle">$164</text>';
+  s += '<text x="0" y="' + (H + 18) + '" fill="rgba(255,255,255,0.55)" font-size="10.5">Nov 1</text><text x="' + (11 * slot + slot / 2) + '" y="' + (H + 18) + '" fill="#fff" font-size="10.5" font-weight="500" text-anchor="middle">Today</text><text x="' + W + '" y="' + (H + 18) + '" fill="rgba(255,255,255,0.55)" font-size="10.5" text-anchor="end">Nov 30</text></svg>';
+  return s;
+}
+function monthsChart() {
+  var vals = [['Jun', 1455], ['Jul', 1386], ['Aug', 1318], ['Sep', 1402], ['Oct', 1300]], W = 306, H = 92, sl = (W - 34) / 6, bw = 28, y = function (v) { return H - v / 1800 * H; };
+  var s = '<svg width="100%" viewBox="0 0 ' + W + ' ' + (H + 22) + '" style="display:block;overflow:visible" role="img" aria-label="Spending by month">';
+  vals.forEach(function (m, i) { var x = i * sl + (sl - bw) / 2; s += '<rect x="' + x + '" y="' + y(m[1]) + '" width="' + bw + '" height="' + (H - y(m[1])) + '" rx="4" fill="rgba(255,255,255,0.22)" style="transform-origin:0 ' + H + 'px;animation:grow .6s ' + (i * 0.05) + 's cubic-bezier(.2,.7,.2,1) both"/><text x="' + (x + bw / 2) + '" y="' + (y(m[1]) + 13) + '" fill="rgba(255,255,255,0.85)" font-size="9.5" text-anchor="middle">' + m[1].toLocaleString('en-US') + '</text><text x="' + (x + bw / 2) + '" y="' + (H + 18) + '" fill="rgba(255,255,255,0.55)" font-size="10.5" text-anchor="middle">' + m[0] + '</text>'; });
+  var x0 = 5 * sl + (sl - bw) / 2;
+  s += '<rect x="' + x0 + '" y="' + y(1510) + '" width="' + bw + '" height="' + (H - y(1510)) + '" rx="4" fill="none" stroke="#B7DE8A" stroke-width="1.3" stroke-dasharray="3 3"/><rect x="' + x0 + '" y="' + y(604) + '" width="' + bw + '" height="' + (H - y(604)) + '" rx="4" fill="#B7DE8A" style="transform-origin:0 ' + H + 'px;animation:grow .6s .3s cubic-bezier(.2,.7,.2,1) both"/><text x="' + (x0 + bw / 2) + '" y="' + (y(1510) + 13) + '" fill="#fff" font-size="9.5" font-weight="500" text-anchor="middle">1,510</text><text x="' + (x0 + bw / 2) + '" y="' + (H + 18) + '" fill="#fff" font-size="10.5" font-weight="500" text-anchor="middle">Nov</text>';
+  s += '<line x1="0" x2="' + W + '" y1="' + y(1600) + '" y2="' + y(1600) + '" stroke="#C9A25D" stroke-dasharray="3 3"/><text x="' + W + '" y="' + (y(1600) - 5) + '" fill="#E3C58A" font-size="10" font-weight="500" text-anchor="end">Plan $1,600</text></svg>';
+  return s;
+}
+function miniBars() {
+  var s = '<svg width="100%" viewBox="0 0 306 64" style="display:block" aria-hidden="true">', slot = 302 / 30;
+  for (var i = 0; i < 30; i++) { var x = i * slot + slot * 0.19, bw = slot * 0.62; if (i < 12) { var h = Math.max(3, DAY[i] / 190 * 60); s += '<rect x="' + x + '" y="' + (62 - h) + '" width="' + bw + '" height="' + h + '" rx="2" fill="' + (DAY[i] > PACE ? '#0E3B33' : 'rgba(15,47,42,0.28)') + '"/>'; } else s += '<rect x="' + x + '" y="60" width="' + bw + '" height="2" rx="1" fill="rgba(15,47,42,0.14)"/>'; }
+  return s + '<line x1="0" x2="306" y1="' + (62 - PACE / 190 * 60) + '" y2="' + (62 - PACE / 190 * 60) + '" stroke="#C9A25D" stroke-dasharray="3 3"/></svg>';
+}
+var st = document.createElement('style'); st.textContent = '@keyframes grow{from{transform:scaleY(0.02);opacity:0}to{transform:none;opacity:1}}'; document.head.appendChild(st);
+
+/* ---------- HOME ---------- */
+function leftPlan() { return 1600 - 604; }
+var VIEWS = {};
+VIEWS.home = function () {
+  var up = BILLS.slice(0, 3).map(function (b, i) { return '<button class="row' + (i ? '' : ' first') + ' press" data-go="bills"><span class="ico">' + ic(b.g, 19) + '</span><span class="m"><b>' + b.n + '</b><span>' + b.d + ' • ' + b.s + '</span></span><span class="a num">' + fmt2(-b.a) + '</span></button>'; }).join('');
+  return '<div class="pad">' + bar(false) + title('Good evening', 'Thursday, Nov 12') +
+    '<button class="hero press" data-go="tab:act" style="display:block;width:calc(100% - 36px);text-align:left"><div class="lab">Left this month</div><div class="big num" style="margin-top:2px">' + fmt(leftPlan()) + '<span style="font-size:15px;letter-spacing:0;font-weight:400;color:rgba(255,255,255,.7)"> of $1,600</span></div>' +
+    '<div style="margin-top:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.16);position:relative"><div style="width:37.8%;height:100%;border-radius:3px;background:#B7DE8A"></div><div style="position:absolute;left:40%;top:-3px;width:1.5px;height:11px;background:#C9A25D"></div></div>' +
+    '<div style="margin-top:11px;display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.78)"><span>$36 under plan</span><span>About $55 a day</span></div></button>' +
+    '<div class="sec"><b>Coming up</b><button data-go="bills">All bills</button></div><div class="card" style="padding:6px 20px 4px">' + up + '</div>' +
+    '<div class="sec"><b>November</b><span style="font-size:13.5px;color:var(--ink2)">$36 under plan</span></div>' +
+    '<button class="card press" data-go="tab:act" style="display:block;width:calc(100% - 36px);text-align:left;padding:16px 20px 14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="num" style="font-size:30px;font-weight:200;letter-spacing:-.04em">$604</span><span style="font-size:13px;color:var(--ink2)">spent so far</span></div><div style="margin-top:10px">' + miniBars() + '</div></button>' +
+    '<div class="sec"><b>Recent</b><button data-tab-link="act">See all</button></div><div class="card" style="padding:6px 20px 4px">' + TX.slice(0, 3).map(function (t, i) { return txRow(t, !i); }).join('') + '</div>' +
+    '<button class="card press" data-go="tab:ask" style="display:flex;align-items:center;gap:12px;width:calc(100% - 36px);text-align:left;padding:14px 18px 14px 20px;border-radius:30px"><span style="flex:1;font-size:16px;color:var(--ink2)">Ask Paevos anything</span><span class="rbtn" style="background:var(--forest);color:#fff;box-shadow:none">' + ic('send', 18, '#fff') + '</span></button></div>';
+};
+
+/* ---------- ASK ---------- */
+var ANS = [
+  [/afford|dinner|buy|jacket|spend \$?\d+/i, function () { return 'Yes. A $90 dinner fits. You have $996 left in your plan and about $55 a day. After it you would be on pace to end the month about $50 under plan.'; }],
+  [/nov(ember)? 8|high|biggest|164/i, function () { return 'Nov 8 was $164. The jacket was $120 and Trader Joe\'s was $44. Without that day you are spending $39 a day, well under pace.'; }],
+  [/grocer/i, function () { return 'You have spent $238 of $450 on groceries. That is $36 above your usual pace, with $212 left or about $12 a day.'; }],
+  [/japan|trip|goal|track/i, function () { var g = S.goals[1]; return 'Trip to Japan is at ' + fmt(g.saved) + ' of ' + fmt(g.target) + '. At ' + fmt(g.monthly) + ' a month you reach it in ' + monthsTo(g) + '.'; }],
+  [/bill|due|coming/i, function () { return 'You have $642 of payments coming up. The next is car insurance, $142 on Fri, Nov 13.'; }]
+];
+var SUGG = ['Can I afford a $90 dinner?', 'Why was Nov 8 so high?', 'How are my groceries?', 'Am I on track for Japan?'];
+function reply(q) {
+  for (var i = 0; i < ANS.length; i++) if (ANS[i][0].test(q)) return ANS[i][1]();
+  return 'I can answer questions about your spending, bills and goals. Try one of the suggestions.';
+}
+VIEWS.ask = function () {
+  var body = S.chat.length ? S.chat.map(function (m) { return '<div class="bub ' + m.r + '">' + m.t + '</div>'; }).join('') :
+    '<div class="fade" style="margin-top:6px"><div style="font-size:16px;color:var(--ink2);line-height:1.5;margin-bottom:18px">Ask about your money. Answers come from your connected accounts.</div>' + SUGG.map(function (q) { return '<button class="row press" data-ask="' + q + '" style="padding:15px 0"><span class="m"><b style="font-weight:400">' + q + '</b></span>' + ic('chev', 16, '#6C8079') + '</button>'; }).join('') + '</div>';
+  return '<div class="pad" style="padding-bottom:210px">' + bar(false) + title('Ask', 'Plain answers about your money') + '<div id="thread" style="display:flex;flex-direction:column;gap:10px;margin:16px 24px 0">' + body + '</div></div>' +
+    '<form class="composer" id="askForm" style="position:fixed"><input id="askIn" placeholder="Ask a question" autocomplete="off" aria-label="Ask a question"><button aria-label="Send">' + ic('send', 20, '#fff') + '</button></form>';
+};
+function send(q) {
+  q = q.trim(); if (!q) return;
+  S.chat.push({ r: 'me', t: q.replace(/</g, '&lt;') }); S.chat.push({ r: 'ai', t: '<span class="typing"><i></i><i></i><i></i></span>' }); renderBase(); $('#base').scrollTop = 1e5;
+  setTimeout(function () { S.chat[S.chat.length - 1].t = reply(q); if (S.tab === 'ask') { renderBase(); $('#base').scrollTop = 1e5; } }, 900);
+}
+
+/* ---------- ACTIVITY ---------- */
+function findings() {
+  return '<div class="sec"><b>Paevos noticed</b></div>' +
+    '<div class="card"><b style="font-size:16.5px;font-weight:500;letter-spacing:-.02em;line-height:1.25">Weekends cost you twice as much</b><div style="margin-top:4px">' + hb('Weekdays', 39, 85, '#0E3B33', '$39 a day') + hb('Weekends', 85, 85, '#C9A25D', '$85 a day') + '</div><div style="margin-top:11px;font-size:13.5px;line-height:1.45;color:var(--ink2)">Nov 8 alone was $164. Your weekday spending is steady.</div></div>' +
+    '<div class="card"><b style="font-size:16.5px;font-weight:500;letter-spacing:-.02em">Groceries is running ahead of usual</b><div style="margin-top:4px">' + hb('This month', 238, 238, '#0E3B33', '$238') + hb('Usual by now', 202, 238, 'rgba(15,47,42,.28)', '$202') + '</div><div style="margin-top:11px;font-size:13.5px;line-height:1.45;color:var(--ink2)">You still have $212 left, about $12 a day until Nov 30.</div></div>' +
+    '<div class="card"><b style="font-size:16.5px;font-weight:500;letter-spacing:-.02em">Dining is where you are saving</b><div style="margin-top:14px;position:relative;height:10px;border-radius:5px;background:rgba(15,47,42,.08)"><div style="position:absolute;left:0;top:0;width:86.7%;height:100%;border-radius:5px;box-shadow:inset 0 0 0 1.3px #0E3B33;opacity:.55"></div><div style="position:absolute;left:0;top:0;width:42%;height:100%;border-radius:5px;background:#0E3B33"></div></div><div style="margin-top:8px;position:relative;height:16px;font-size:12px;color:var(--ink2)"><span style="position:absolute;left:0">$126 now</span><span style="position:absolute;left:55%;transform:translateX(-50%);white-space:nowrap">About $260 by Nov 30</span><span style="position:absolute;right:0">$300</span></div><div style="margin-top:11px;font-size:13.5px;line-height:1.45;color:var(--ink2)">Two meals out this week against five last week.</div></div>';
+}
+function hb(l, v, mx, c, t) { return '<div class="hbar"><span>' + l + '</span><i><u style="width:' + (v / mx * 100) + '%;background:' + c + '"></u></i><em class="num">' + t + '</em></div>'; }
+function went() {
+  var rows = CATS.slice().sort(function (a, b) { return SPENT[b] - SPENT[a]; });
+  return '<div class="card" style="margin-top:14px;padding:18px 20px 6px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px;font-weight:500;letter-spacing:-.02em">Where it went</b><span style="font-size:13px;color:var(--ink2)">$32 below your usual</span></div><div class="split" style="margin-top:14px">' +
+    rows.map(function (c) { return '<span style="flex:' + SPENT[c] + ';background:' + PAL[c] + '"></span>'; }).join('') + '</div><div style="margin-top:4px">' +
+    rows.map(function (c, i) { var d = SPENT[c] - USUAL[c]; return '<button class="row' + (i ? '' : ' first') + ' press" data-go="cat:' + c + '" style="padding:12px 0;gap:12px"><span class="dot" style="background:' + PAL[c] + '"></span><span style="flex:1;font-size:16px;font-weight:500">' + c + '</span><span style="font-size:12.5px;color:' + (d > 0 ? '#9A7633' : '#2F7A55') + '">' + (d > 0 ? '+' : '−') + '$' + Math.abs(d) + ' vs usual</span><span class="num" style="width:48px;text-align:right;font-size:16px">$' + SPENT[c] + '</span></button>'; }).join('') + '</div></div>';
+}
+function insights() {
+  var daily = S.chart === 'daily';
+  var stats = daily ? [['$50', 'a day so far'], ['$53', 'even pace'], ['$1,510', 'on pace to finish']] : [['$1,372', 'monthly average'], ['$1,300', 'last month'], ['$1,510', 'on pace for Nov']];
+  return '<div class="hero" style="padding:22px 22px 18px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab">Spent in November</span><div class="tog"><button data-chart="daily" class="' + (daily ? 'on' : '') + '">Daily</button><button data-chart="months" class="' + (daily ? '' : 'on') + '">6 months</button></div></div>' +
+    '<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:flex-end"><span class="big num" style="font-size:44px">$604</span><span style="padding-bottom:5px;font-size:13.5px;color:#B7DE8A">$36 under plan</span></div><div style="margin-top:14px" id="heroChart">' + (daily ? dailyChart() : monthsChart()) + '</div>' +
+    '<div class="stats">' + stats.map(function (s) { return '<div class="num">' + s[0] + '<small>' + s[1] + '</small></div>'; }).join('') + '</div></div>' +
+    findings() + went() +
+    '<div class="sec" style="padding-top:26px"><b>Recent</b><button data-go="alltx">See all</button></div><div class="card" style="margin-top:10px;padding:8px 20px 0"><div style="margin-top:-4px">' + TX.slice(0, 3).map(function (t, i) { return txRow(t, !i); }).join('') + '</div><button class="row press" data-go="alltx" style="justify-content:center;gap:8px;padding:13px 0 11px;font-size:14.5px;font-weight:500;color:var(--forest)">See all transactions ' + ic('chev', 14, '#0E3B33', 2) + '</button></div>';
+}
+/* budgets */
+function assigned() { return Object.keys(S.rows).reduce(function (a, k) { return a + S.rows[k]; }, 0); }
+function isDirty() { if (S.plan !== S.saved.plan) return true; return Object.keys(S.rows).some(function (k) { return S.rows[k] !== S.saved.rows[k]; }); }
+function budgets() {
+  var names = CATS.concat(['Goals and buffer']);
+  return '<div class="hero" id="bhero"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab">Monthly plan</span><button class="pill press" id="editPlan">' + ic('sliders', 14, '#fff') + 'Edit plan</button></div><div class="big num" id="planAmt" style="margin-top:2px">$1,600</div><div style="margin-top:16px;position:relative"><div class="split" id="abar" style="height:12px"></div><div id="atick" style="position:absolute;top:-4px;width:1.5px;height:20px;background:#fff;display:none"></div></div><div id="astat" style="margin-top:14px;display:flex;align-items:center;gap:8px;font-size:13.5px"></div></div>' +
+    '<div class="collapse fix" id="fix"><div class="card" style="margin-top:12px;padding:16px 18px"><b style="font-size:15px;font-weight:500" id="fixT"></b><div class="opts" id="fixO"></div></div></div>' +
+    '<div class="sec" style="padding-top:22px"><b>Where it goes</b><span style="font-size:14px;color:var(--ink2)">Drag or tap + and −</span></div>' +
+    names.map(function (n) {
+      var sp = SPENT[n];
+      return '<div class="card brow" data-n="' + n + '" style="padding:16px 18px 15px"><div style="display:flex;align-items:center;justify-content:space-between"><span style="display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:500;letter-spacing:-.02em"><span class="dot" style="background:' + PAL[n] + '"></span>' + n + '</span><div class="ctr"><button data-step="-10" aria-label="Decrease ' + n + '">−</button><span class="num amt" role="button" tabindex="0" aria-label="Edit ' + n + ' amount"></span><button data-step="10" aria-label="Increase ' + n + '">+</button></div></div><div class="slider" data-sp="' + (sp || 0) + '"><div class="b"></div>' + (sp ? '<div class="s"></div>' : '') + '<div class="h" role="slider" aria-label="' + n + ' budget" tabindex="0" aria-valuemin="0" aria-valuemax="600"></div></div><div class="cap"><span class="capL"></span><b class="capR"></b></div></div>';
+    }).join('') +
+    '<button class="dash press" data-toast="Add a category is not in this mock">' + ic('plus', 18, '#0E3B33') + 'Add a category</button><div class="hint">The dark part of each bar is what you have spent so far. Moving money here never moves real money.</div>';
+}
+function patchBudgets() {
+  var root = $('#base'); if (!root.querySelector('#bhero')) return;
+  var total = Math.max(assigned(), S.plan), over = assigned() - S.plan;
+  var order = CATS.concat(['Goals and buffer']);
+  $('#planAmt').textContent = fmt(S.plan);
+  $('#abar').innerHTML = order.map(function (n) { return '<span style="flex:' + S.rows[n] + ';background:' + PAL[n] + ';border-radius:6px;transition:flex .25s cubic-bezier(.3,.9,.3,1)"></span>'; }).join('');
+  var tk = $('#atick'); tk.style.display = over > 0 ? 'block' : 'none'; tk.style.left = (S.plan / total * 100) + '%';
+  var a = $('#astat');
+  if (over > 0) a.innerHTML = '<span style="width:18px;height:18px;border-radius:9px;background:#E3C58A;color:#0E3B33;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">!</span><span style="color:#F0D9A6">' + fmt(over) + ' more than your plan. Take it from another row.</span>';
+  else if (over < 0) a.innerHTML = '<span style="width:18px;height:18px;border-radius:9px;background:#B7DE8A;display:flex;align-items:center;justify-content:center;flex:none">' + ic('check', 12, '#0E3B33', 2.4) + '</span><span style="color:rgba(255,255,255,.85)">' + fmt(-over) + ' is unassigned.</span>';
+  else a.innerHTML = '<span style="width:18px;height:18px;border-radius:9px;background:#B7DE8A;display:flex;align-items:center;justify-content:center;flex:none">' + ic('check', 12, '#0E3B33', 2.4) + '</span><span style="color:rgba(255,255,255,.85)">Every dollar has a job. Nothing is unassigned.</span>';
+  /* fix card */
+  var fix = $('#fix');
+  if (over > 0) {
+    var sug = CATS.filter(function (c) { return S.rows[c] - SPENT[c] >= over; }).sort(function (x, y) { return (S.rows[y] - SPENT[y]) - (S.rows[x] - SPENT[x]); });
+    var picks = sug.slice(0, 2).concat(S.rows['Goals and buffer'] >= over ? ['Goals and buffer'] : []);
+    $('#fixT').textContent = 'Where should the ' + fmt(over) + ' come from?';
+    $('#fixO').innerHTML = picks.map(function (p, i) { return '<button class="' + (i ? '' : 'pri') + '" data-take="' + p + '">' + p + ' −' + fmt(over) + '</button>'; }).join('') + '<button class="gold" data-raise="1">Raise plan to ' + fmt(assigned()) + '</button>';
+    fix.classList.add('open');
+  } else fix.classList.remove('open');
+  $$('.brow', root).forEach(function (el) {
+    var n = el.dataset.n, v = S.rows[n], hot = v !== S.saved.rows[n], sp = SPENT[n];
+    el.classList.toggle('hot', hot);
+    $('.ctr', el).classList.toggle('hot', hot);
+    $('.amt', el).textContent = fmt(v);
+    var pct = Math.min(v / 600, 1) * 100;
+    $('.b', el).style.width = pct + '%'; $('.h', el).style.left = pct + '%'; $('.h', el).setAttribute('aria-valuenow', v);
+    var s = $('.s', el); if (s) s.style.width = (sp / 600 * 100) + '%';
+    $('.capL', el).textContent = sp ? (sp > v ? '$' + sp + ' spent, already over' : '$' + sp + ' spent, ' + fmt(v - sp) + ' left') : 'Set aside before you spend';
+    var d = v - S.saved.rows[n]; $('.capR', el).textContent = d ? (d > 0 ? '+' : '−') + fmt(d) : '';
+  });
+  $('#saveBtn').disabled = over > 0;
+  syncChrome();
+}
+function setRow(n, v) { S.rows[n] = Math.max(0, Math.round(v / 10) * 10); patchBudgets(); }
+function takeFrom(n) { var over = assigned() - S.plan; S.rows[n] = Math.max(0, S.rows[n] - over); patchBudgets(); }
+VIEWS.act = function () {
+  return '<div class="pad">' + bar(false) + title('Activity') + '<div class="seg" id="seg"><i style="transform:translateX(' + (S.act === 'insights' ? 0 : 100) + '%)"></i><button data-act="insights" class="' + (S.act === 'insights' ? 'on' : '') + '">Insights</button><button data-act="budgets" class="' + (S.act === 'budgets' ? 'on' : '') + '">Budgets</button></div><div id="actBody" class="fade">' + (S.act === 'insights' ? insights() : budgets()) + '</div></div>';
+};
+/* keypad sheet */
+function keypad(label, initial, noteFn, onSave) {
+  var val = String(initial);
+  function draw() {
+    var n = parseInt(val || '0', 10);
+    $('#kAmt').innerHTML = '$' + n.toLocaleString('en-US') + '<i style="display:inline-block;width:2px;height:52px;background:#0E3B33;vertical-align:-6px;margin-left:4px;animation:bl 1s steps(2) infinite"></i>';
+    $('#kNote').textContent = noteFn(n);
+  }
+  openSheet('<div style="display:flex;align-items:center;justify-content:space-between"><button class="rbtn press" id="kx" aria-label="Close">' + ic('x', 18) + '</button><span style="font-size:15px;color:var(--ink2)">' + label[0] + '</span><span style="width:40px"></span></div>' +
+    '<div style="margin-top:22px;font-size:25px;font-weight:300;letter-spacing:-.03em;line-height:1.2">' + label[1] + '</div><div id="kAmt" class="num" style="margin-top:18px;font-size:64px;font-weight:200;letter-spacing:-.05em"></div><div class="note" id="kNote" style="margin:14px 0 0"></div>' +
+    '<button class="btn press" id="kSave" style="margin-top:18px">Save</button><div class="keys">' + '123456789'.split('').map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<span></span><button data-k="0">0</button><button data-k="d" aria-label="Delete">' + ic('back', 22) + '</button></div>',
+    function () {
+      draw();
+      $$('.keys button').forEach(function (b) { b.onclick = function () { var k = b.dataset.k; if (k === 'd') val = val.slice(0, -1); else if (val.length < 5) val = (val + k).replace(/^0+/, ''); draw(); }; });
+      $('#kx').onclick = closeSheet; $('#kSave').onclick = function () { onSave(parseInt(val || '0', 10)); closeSheet(); };
+    });
+}
+
+/* ---------- GOALS ---------- */
+function monthsTo(g) {
+  var m = Math.max(1, Math.round((g.target - g.saved) / g.monthly)), d = new Date(2026, 10 + m, 1);
+  return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+}
+VIEWS.goals = function () {
+  var tot = S.goals.reduce(function (a, g) { return a + g.saved; }, 0);
+  var cards = S.goals.map(function (g) {
+    var p = Math.round(g.saved / g.target * 100);
+    return '<button class="card press" data-go="goal:' + g.id + '" style="display:block;width:calc(100% - 36px);text-align:left;margin-top:12px;padding:20px 20px 16px"><div style="display:flex;align-items:center;gap:18px">' + ring(p, 76, 7, '#0E3B33', '<b style="font-size:16px">' + p + '<small style="font-size:10px">%</small></b>') + '<div style="min-width:0"><div style="font-size:17px;font-weight:500;letter-spacing:-.02em">' + g.name + '</div><div style="margin-top:4px"><span class="num" style="font-size:30px;font-weight:200;letter-spacing:-.04em">' + fmt(g.saved) + '</span><span style="font-size:14px;color:var(--ink2)"> of ' + fmt(g.target) + '</span></div><div style="margin-top:7px;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:7px"><span class="dot" style="width:7px;height:7px;background:#2F7A55"></span>On track for ' + monthsTo(g) + '</div></div></div><div style="margin-top:16px;padding-top:12px;border-top:0.5px solid var(--hair);display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)"><span>' + fmt(g.monthly) + ' a month</span><span>Savings ••8841</span></div></button>';
+  }).join('');
+  return '<div class="pad">' + bar(false) + title('Goals') + '<div style="margin:6px 24px 0"><span class="big num" style="font-size:40px">' + fmt(tot) + '</span><span style="font-size:15px;color:var(--ink2)"> saved toward goals</span></div><div class="sub" style="margin-top:2px">$210 a month from your plan goes to goals and buffer.</div>' +
+    '<div class="sec" style="padding-top:22px"><b>Saving</b></div>' + cards + '<div class="sec"><b>Paying down</b></div>' +
+    '<button class="hero press" data-go="tab:act" style="display:block;width:calc(100% - 36px);text-align:left;padding:24px 24px 12px;margin-top:12px"><div class="lab">You owe</div><div class="big num" style="margin-top:2px">$1,057</div><div style="margin-top:4px;font-size:13.5px;color:#B7DE8A">$186 less than Oct 14</div><div style="margin-top:14px">' +
+    [['Card ••4821', 742, 120, 862], ['Card ••0937', 315, 66, 381]].map(function (c, i) { return '<div style="padding:' + (i ? '13px 0' : '0 0 13px') + ';' + (i ? 'border-top:0.5px solid rgba(255,255,255,.16)' : '') + '"><div style="display:flex;justify-content:space-between;font-size:15px"><span>' + c[0] + '</span><span class="num"><b style="font-weight:500">$' + c[1] + '</b><span style="opacity:.6"> owed</span></span></div><div style="margin-top:9px;height:5px;border-radius:3px;background:rgba(255,255,255,.16)"><div style="width:' + (c[2] / c[3] * 100) + '%;height:100%;border-radius:3px;background:#B7DE8A"></div></div><div style="margin-top:6px;font-size:12px;opacity:.6">$' + c[2] + ' paid down of $' + c[3] + '</div></div>'; }).join('') + '</div></button>' +
+    '<button class="dash press" id="newGoal" style="margin-top:14px">' + ic('plus', 18, '#0E3B33') + 'New goal</button></div>';
+};
+function newGoalSheet() {
+  openSheet('<div style="font-size:25px;font-weight:300;letter-spacing:-.03em">New goal</div><div style="margin-top:16px;display:flex;flex-direction:column;gap:10px"><input class="field" id="ngN" placeholder="Name, like New laptop" aria-label="Goal name" value="New laptop"><input class="field" id="ngT" inputmode="numeric" placeholder="Target amount" aria-label="Target amount" value="1500"><input class="field" id="ngM" inputmode="numeric" placeholder="Monthly amount" aria-label="Monthly amount" value="75"></div><button class="btn press" id="ngGo" style="margin-top:16px">Add goal</button><button class="btn ghost press" id="ngX" style="margin-top:8px">Cancel</button>', function () {
+    $('#ngX').onclick = closeSheet;
+    $('#ngGo').onclick = function () {
+      var n = $('#ngN').value.trim() || 'New goal', t = parseInt($('#ngT').value, 10) || 1000, m = parseInt($('#ngM').value, 10) || 50;
+      S.goals.push({ id: 'g' + Date.now(), name: n, saved: 0, target: t, monthly: m }); closeSheet(); refreshTop(); toast('Goal added');
+    };
+  });
+}
+
+/* ---------- PUSHED SCREENS ---------- */
+var PUSH = {};
+PUSH.alltx = function () {
+  var list = TX.filter(function (t) { return (S.filter === 'All' || t.cat === S.filter) && (!S.q || (t.name + ' ' + t.cat).toLowerCase().indexOf(S.q.toLowerCase()) > -1); });
+  var days = []; list.forEach(function (t) { var d = days.filter(function (x) { return x.d === t.day; })[0]; if (!d) days.push(d = { d: t.day, l: [] }); d.l.push(t); });
+  return '<div class="pad">' + bar(true) + title('Transactions', 'All accounts, November') +
+    '<div class="search"><label>' + ic('search', 17, '#5E726C') + '<input id="q" placeholder="Search merchants" value="' + S.q.replace(/"/g, '') + '" aria-label="Search merchants"></label><button class="rbtn press" data-toast="Filters are not in this mock" aria-label="Filters">' + ic('sliders', 19) + '</button></div>' +
+    '<div class="chips">' + ['All', 'Dining', 'Groceries', 'Transport', 'Shopping'].map(function (c) { return '<button class="chip' + (S.filter === c ? ' on' : '') + '" data-f="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+    (days.length ? days.map(function (d) { var tot = d.l.reduce(function (a, t) { return a + t.amt; }, 0); return '<div class="card daycard" style="margin-top:12px;padding:14px 20px 4px"><div class="dhead">' + d.d + '<span class="num">' + fmt2(-tot) + '</span></div>' + d.l.map(function (t, i) { return txRow(t, !i); }).join('') + '</div>'; }).join('') : '<div class="hint" style="text-align:center;margin-top:40px">Nothing matches. Try another merchant or clear the filter.</div>') + '</div>';
+};
+PUSH.pay = function (p) {
+  var t = TX.filter(function (x) { return x.id == p.id; })[0];
+  return '<div class="pad">' + bar(true) + '<div style="margin:10px 24px 0;display:flex;align-items:center;gap:14px"><span class="ico" style="width:56px;height:56px;border-radius:28px">' + ic(t.cat, 26) + '</span><div><div style="font-size:22px;font-weight:500;letter-spacing:-.02em">' + t.name + '</div><div style="font-size:14px;color:var(--ink2)">' + t.day + '</div></div></div>' +
+    '<div style="margin:22px 24px 0"><span class="big num" style="font-size:52px">' + fmt2(-t.amt) + '</span></div>' +
+    '<div class="card" style="padding:6px 20px"><div class="row first"><span class="m"><span>Status</span><b>' + t.st + '</b></span></div><div class="row"><span class="m"><span>Paid with</span><b>' + t.acct + '</b></span></div><button class="row press" id="catRow"><span class="m"><span>Category</span><b>' + t.cat + '</b></span>' + ic('chev', 16, '#6C8079') + '</button><div class="row"><span class="m"><span>Note</span><b style="font-weight:400">' + (t.note || 'None') + '</b></span></div></div>' +
+    '<div class="hint">Paevos only reads your transactions. It cannot move money.</div></div>';
+};
+PUSH.cat = function (p) {
+  var c = p.id, list = TX.filter(function (t) { return t.cat === c; });
+  return '<div class="pad">' + bar(true) + title(c, 'November') + '<div class="hero"><div class="lab">Spent</div><div class="big num" style="margin-top:2px">' + fmt(SPENT[c]) + '<span style="font-size:15px;letter-spacing:0;font-weight:400;color:rgba(255,255,255,.7)"> of ' + fmt(S.rows[c]) + '</span></div><div style="margin-top:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.16)"><div style="width:' + Math.min(100, SPENT[c] / S.rows[c] * 100) + '%;height:100%;border-radius:3px;background:#B7DE8A"></div></div><div style="margin-top:11px;font-size:13px;color:rgba(255,255,255,.78)">' + fmt(Math.max(0, S.rows[c] - SPENT[c])) + ' left, usually ' + fmt(USUAL[c]) + ' by now</div></div><div class="sec"><b>Latest</b></div><div class="card" style="padding:6px 20px 4px">' + (list.length ? list.map(function (t, i) { return txRow(t, !i); }).join('') : '<div class="hint" style="margin:14px 0">No payments in this category yet.</div>') + '</div></div>';
+};
+PUSH.bills = function () {
+  return '<div class="pad">' + bar(true) + title('Coming up', 'Through Nov 23') + '<div class="hero"><div class="lab">Expected payments</div><div class="big num" style="margin-top:2px">$642</div><div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,.78)">Checking has $3,418 now. Enough to cover all of it.</div></div><div class="card" style="padding:6px 20px 4px">' +
+    BILLS.map(function (b, i) { return '<div class="row' + (i ? '' : ' first') + '"><span class="ico">' + ic(b.g, 19) + '</span><span class="m"><b>' + b.n + '</b><span>' + b.d + ' • ' + b.s + '</span></span><span class="a num">' + fmt2(-b.a) + '</span></div>'; }).join('') + '</div></div>';
+};
+PUSH.goal = function (p) {
+  var g = S.goals.filter(function (x) { return x.id === p.id; })[0], pc = Math.round(g.saved / g.target * 100);
+  return '<div class="pad">' + bar(true) + '<div style="margin:6px 24px 0;font-size:15px;color:var(--ink2)">Goal</div><h1 class="t" style="font-size:34px">' + g.name + '</h1>' +
+    '<div class="card" style="margin-top:16px;display:flex;flex-direction:column;align-items:center;padding:26px 20px 22px">' + ring(pc, 170, 12, '#0E3B33', '<span style="position:absolute;text-align:center"><span class="num" style="display:block;font-size:34px;font-weight:200;letter-spacing:-.04em">' + fmt(g.saved) + '</span><span style="font-size:13px;color:var(--ink2)">of ' + fmt(g.target) + '</span></span>') + '<div style="margin-top:14px;font-size:14.5px;color:var(--ink2)">On track for <b style="font-weight:500;color:var(--ink)">' + monthsTo(g) + '</b></div></div>' +
+    '<div class="card"><div style="display:flex;align-items:center;justify-content:space-between"><div><b style="font-size:16.5px;font-weight:500">Monthly amount</b><div style="font-size:13px;color:var(--ink2);margin-top:2px">Comes out of your plan</div></div><div class="ctr"><button id="gm-" aria-label="Decrease">−</button><span class="num" id="gmv">' + fmt(g.monthly) + '</span><button id="gm+" aria-label="Increase">+</button></div></div></div>' +
+    '<div style="margin:14px 18px 0;display:flex;gap:10px"><button class="btn press" id="addMoney" style="flex:1">Add $50</button><button class="btn ghost press" data-toast="Edit goal is not in this mock" style="flex:1">Edit</button></div></div>';
+};
+PUSH.settings = function () {
+  var tg = function (k, l, s) { return '<div class="row' + (k === 'pay' ? ' first' : '') + '"><span class="m"><b>' + l + '</b><span>' + s + '</span></span><button class="sw' + (S.alerts[k] ? ' on' : '') + '" data-sw="' + k + '" role="switch" aria-checked="' + S.alerts[k] + '" aria-label="' + l + '"><i></i></button></div>'; };
+  var nav = function (g, l, s, first) { return '<button class="row' + (first ? ' first' : '') + ' press" data-toast="' + l + ' is not in this mock"><span class="ico">' + ic(g, 19) + '</span><span class="m"><b>' + l + '</b><span>' + s + '</span></span>' + ic('chev', 16, '#6C8079') + '</button>'; };
+  return '<div class="pad">' + bar(true) + title('Settings') + '<div class="sec" style="padding-top:18px"><b>Alerts</b></div><div class="card" style="padding:6px 20px 4px">' + tg('pay', 'A payment is coming', 'The day before') + tg('over', 'A budget is almost used', 'At 90 percent') + tg('weekly', 'Weekly summary', 'Sunday morning') + '</div>' +
+    '<div class="sec"><b>Account</b></div><div class="card" style="padding:6px 20px 4px">' + nav('bank', 'Connected accounts', '3 accounts, read only', true) + nav('lock', 'Privacy and security', 'Face ID is on') + nav('user', 'Payday', 'The 2nd of each month') + '</div><div class="hint" style="text-align:center">Paevos mock, not real data.</div></div>';
+};
+
+/* ---------- events (delegated) ---------- */
+var P = $('#phone');
+P.addEventListener('click', function (e) {
+  var t = e.target;
+  var el;
+  if ((el = t.closest('[data-act]'))) { S.act = el.dataset.act; var base = $('#base'); base.scrollTop = 0; $('#base').innerHTML = VIEWS.act(); wire(base); if (S.act === 'budgets') patchBudgets(); syncChrome(); return; }
+  if ((el = t.closest('[data-chart]'))) { S.chart = el.dataset.chart; var y = $('#base').scrollTop; renderBase(); $('#base').scrollTop = y; return; }
+  if ((el = t.closest('[data-tab-link]'))) { S.act = 'insights'; setTab('act'); return; }
+  if ((el = t.closest('[data-ask]'))) { send(el.dataset.ask); return; }
+  if ((el = t.closest('[data-step]'))) { var row = el.closest('.brow'); setRow(row.dataset.n, S.rows[row.dataset.n] + parseInt(el.dataset.step, 10)); return; }
+  if ((el = t.closest('.amt'))) { var r2 = el.closest('.brow'), n = r2.dataset.n; keypad(['Budget for ' + n, 'How much do you want to spend on ' + n + ' each month?'], S.rows[n], function (v) { var left = S.plan - (assigned() - S.rows[n]) - v; return left >= 0 ? 'This leaves ' + fmt(left) + ' unassigned. Your plan stays at ' + fmt(S.plan) + '.' : 'That is ' + fmt(-left) + ' more than your plan.'; }, function (v) { setRow(n, v); }); return; }
+  if (t.closest('#editPlan')) { keypad(['Monthly plan', 'How much do you want to plan to spend each month?'], S.plan, function (v) { var d = v - assigned(); return d >= 0 ? 'Your rows add up to ' + fmt(assigned()) + '. ' + fmt(d) + ' would be unassigned.' : 'Your rows add up to ' + fmt(assigned()) + ', which is ' + fmt(-d) + ' more than this.'; }, function (v) { S.plan = v; patchBudgets(); }); return; }
+  if ((el = t.closest('[data-take]'))) { takeFrom(el.dataset.take); return; }
+  if (t.closest('[data-raise]')) { S.plan = assigned(); patchBudgets(); toast('Plan raised to ' + fmt(S.plan)); return; }
+  if (t.closest('#undoBtn')) { S.plan = S.saved.plan; S.rows = Object.assign({}, S.saved.rows); patchBudgets(); return; }
+  if (t.closest('#saveBtn')) { S.saved = { plan: S.plan, rows: Object.assign({}, S.rows) }; patchBudgets(); toast('Budgets saved'); return; }
+  if (t.closest('#newGoal')) { newGoalSheet(); return; }
+  if ((el = t.closest('[data-f]'))) { S.filter = el.dataset.f; refreshTop(); return; }
+  if (t.closest('#catRow')) { var it = S.stack[S.stack.length - 1], tx = TX.filter(function (x) { return x.id == it.p.id; })[0]; openSheet('<div style="font-size:22px;font-weight:500;letter-spacing:-.02em">Category</div><div style="margin-top:8px">' + CATS.map(function (c, i) { return '<button class="row' + (i ? '' : ' first') + ' press" data-setcat="' + c + '"><span class="ico">' + ic(c, 19) + '</span><span class="m"><b>' + c + '</b></span>' + (tx.cat === c ? ic('check', 20, '#0E3B33', 2) : '') + '</button>'; }).join('') + '</div>'); return; }
+  if ((el = t.closest('[data-setcat]'))) { var it2 = S.stack[S.stack.length - 1], tx2 = TX.filter(function (x) { return x.id == it2.p.id; })[0]; tx2.cat = el.dataset.setcat; closeSheet(); refreshTop(); toast('Moved to ' + tx2.cat); return; }
+  if ((el = t.closest('[data-sw]'))) { S.alerts[el.dataset.sw] = !S.alerts[el.dataset.sw]; refreshTop(); return; }
+  if (t.closest('#gm-') || t.closest('#gm+')) { var it3 = S.stack[S.stack.length - 1], g = S.goals.filter(function (x) { return x.id === it3.p.id; })[0]; g.monthly = Math.max(10, g.monthly + (t.closest('#gm+') ? 10 : -10)); refreshTop(); return; }
+  if (t.closest('#addMoney')) { var it4 = S.stack[S.stack.length - 1], g2 = S.goals.filter(function (x) { return x.id === it4.p.id; })[0]; g2.saved = Math.min(g2.target, g2.saved + 50); refreshTop(); toast('Added $50 to ' + g2.name); return; }
+});
+P.addEventListener('input', function (e) { if (e.target.id === 'q') { S.q = e.target.value; var pos = e.target.selectionStart, it = S.stack[S.stack.length - 1]; renderLayer(it); var q = $('#q', it.el); q.focus(); q.setSelectionRange(pos, pos); } });
+P.addEventListener('submit', function (e) { if (e.target.id === 'askForm') { e.preventDefault(); var i = $('#askIn'); send(i.value); } });
+P.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('amt')) { e.preventDefault(); e.target.click(); } if (e.target.classList.contains('h') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { var n = e.target.closest('.brow').dataset.n; setRow(n, S.rows[n] + (e.key === 'ArrowRight' ? 10 : -10)); } });
+/* slider drag */
+var drag = null;
+P.addEventListener('pointerdown', function (e) { var h = e.target.closest('.slider'); if (!h) return; var row = h.closest('.brow'); drag = { n: row.dataset.n, el: h }; h.setPointerCapture && h.setPointerCapture(e.pointerId); move(e); });
+P.addEventListener('pointermove', function (e) { if (drag) move(e); });
+P.addEventListener('pointerup', function () { drag = null; });
+P.addEventListener('pointercancel', function () { drag = null; });
+function move(e) { var r = drag.el.getBoundingClientRect(); var v = (e.clientX - r.left) / r.width * 600; setRow(drag.n, Math.min(600, Math.max(0, v))); }
+
+/* home "See all" links use data-tab-link; recent on home goes to activity insights */
+drawTabs(); renderBase();
+if (location.hash === '#budgets') { S.act = 'budgets'; setTab('act'); }
+})();
+</script>

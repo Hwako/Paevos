@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* Supabase */; };
 		166EC27C327C6B7A535A637D /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 0AD2CA3F72323B023F17DB32 /* FirebaseAuth */; };
 		843C3BB57726DEAF1F74D4DE /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 4266CCFA64F2F7B490368B0F /* FirebaseFirestore */; };
+		A10000000000000000000001 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* Supabase */; };
 		C931D4AB3084788A00374787 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4AA3084788900374787 /* Theme.swift */; };
 		C931D4AD3084789700374787 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4AC3084789700374787 /* Models.swift */; };
 		C931D4AF308478B000374787 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931D4AE308478B000374787 /* Engine.swift */; };
@@ -441,13 +441,20 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/supabase/supabase-swift.git"; requirement = {kind = upToNextMajorVersion; minimumVersion = 2.5.1; }; };
 		2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 11.0.0;
+			};
+		};
+		A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
 			};
 		};
 		C9B94049309C0E2A005B9894 /* XCRemoteSwiftPackageReference "swift-algorithms" */ = {
@@ -469,7 +476,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		A10000000000000000000002 /* Supabase */ = {isa = XCSwiftPackageProductDependency; package = A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */; productName = Supabase; };
 		0AD2CA3F72323B023F17DB32 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
@@ -479,6 +485,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2F31E290BE94FE6E31355FC7 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
+		};
+		A10000000000000000000002 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000003 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
 		};
 		C9B9404A309C0E2A005B9894 /* Algorithms */ = {
 			isa = XCSwiftPackageProductDependency;

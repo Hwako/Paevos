@@ -1,0 +1,11 @@
+# Secrets
+.env
+*.env.local
+# Xcode per-user and build output
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+# Tooling
+node_modules/
+.DS_Store

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paevos · 7 Your goals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap">
+<style>
+
+.pv-tap{touch-action:none;-webkit-user-select:none;user-select:none}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.c-pulse{animation:pulse 2.2s ease-out infinite}
+.c-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(170deg, #F1F7EE 0%, #E4EFE2 45%, #D6E5D6 100%); color: #0F2F2A; font-family: 'Outfit', 'Inter', -apple-system, system-ui, sans-serif; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: -90px; top: -60px; width: 360px; height: 360px; border-radius: 180px; background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(255,255,255,0) 68%)"></div>
+<div aria-hidden="true" style="position: absolute; right: -120px; top: 260px; width: 340px; height: 520px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,0.5)); transform: skewX(-12deg)"></div>
+<div class="c-scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box"><div style="display: flex; gap: 6px; padding: 66px 24px 0; align-items: center"><span style="padding: 0 8px 0 0; color: #0F2F2A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2F2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></span><span style="flex: 1; display: flex; gap: 6px"><span style="flex: 1; height: 3px; border-radius: 2px; background: #0E3B33"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #0E3B33"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #0E3B33"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: #0E3B33"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(15,47,42,0.15)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(15,47,42,0.15)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(15,47,42,0.15)"></span><span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(15,47,42,0.15)"></span></span></div><div style="padding: 22px 26px 0"><div style="font-size: 38px; font-weight: 200; line-height: 1.05; letter-spacing: -0.04em">What are you<br>working toward?</div><div style="margin-top: 10px; font-size: 16px; line-height: 1.45; color: #6C8079">Pick any. You can change these later.</div></div><div style="padding: 24px 22px 0; display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{picks}}" as="p" hint-placeholder-count="6"><button onClick="{{p.tap}}" style="height: 48px; padding: 0 20px; border-radius: 24px; border: 1.5px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">{{p.name}}</button></sc-for></div><div style="padding: 18px 28px 0; font-size: 13px; line-height: 1.5; color: #6C8079">{{n}}. For each one you pick, Paevos asks for a target or a balance later, never now.</div><div style="height: 220px"></div></div><div style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; padding: 28px 24px 38px; background: linear-gradient(180deg, rgba(228,239,226,0), #E4EFE2 34%)"><div style="width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 56px; border: 0; border-radius: 28px; background: linear-gradient(160deg, #15493E 0%, #0B3029 55%, #08251F 100%); color: #fff; font-family: inherit; font-size: 17px; font-weight: 500; cursor: pointer; box-shadow: 0 16px 24px -14px rgba(10,46,40,0.7), inset 0 0 0 1px rgba(201,162,93,0.3)">Continue</div></div><sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div key="{{toastKey}}" class="c-toast" role="status" style="position: absolute; left: 20px; right: 20px; bottom: 46px; z-index: 40; padding: 14px 18px; border-radius: 16px; background: #102A30; color: #F3F1EB; font-size: 15px">{{toast}}</div></sc-if>
+<div aria-hidden="true" style="position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; border-radius: 19px; background: #000; z-index: 61"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #0F2F2A; z-index: 62"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: [0, 1] }; }
+  renderVals() { var self = this, s = this.state; var N = ["Emergency fund", "Pay off debt", "A trip", "A big purchase", "Retirement", "Just track spending"]; return { n: s.sel.length ? s.sel.length + ' picked' : 'Pick any', picks: N.map(function (n, i) { var on = s.sel.indexOf(i) >= 0; return { name: n, bd: on ? '#0E3B33' : 'rgba(15,47,42,0.25)', bg: on ? '#0E3B33' : 'transparent', fg: on ? '#fff' : '#0F2F2A', tap: function () { var a = s.sel.slice(); var k = a.indexOf(i); if (k >= 0) a.splice(k, 1); else a.push(i); self.setState({ sel: a }); } }; }) }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paevos · Onboarding, every screen</title><link rel="stylesheet" href="style.css">
+<style>.cell .phone [data-stagger]{animation-delay:0s!important}.cell .phone .coins{animation:coinsFloat 5s ease-in-out infinite}.cell .phone .mark-drop{animation-delay:0s}</style></head>
+<body>
+<main class="bench">
+  <header class="bench-head">
+    <div><h1>Every onboarding screen</h1><p>Static frames of each step, filled with sample answers so you can judge the layout. Open the interactive preview to feel the motion.</p></div>
+    <nav class="bench-links"><span class="seg"><button id="system" aria-pressed="true">System</button><button id="dark" aria-pressed="false">Dark</button><button id="light" aria-pressed="false">Light</button></span><a href="preview.html">Interactive preview</a></nav>
+  </header>
+  <div class="explore" id="grid"></div>
+</main>
+<script src="onboarding.js"></script>
+<script>
+  const base={name:'Hamza',goal:'save',help:['Budgeting','Bills & subscriptions','Travel fund'],pay:'Every 2 weeks',income:'4200',accounts:['Checking','Savings','Credit card'],checkin:'morning',notif:true,face:true,method:'phone',phone:'4155550199',email:'wakohamza@gmail.com',code:'4829',pass:'1937',bank:'Chase'};
+  const frames=[
+    ['splash','Splash','The original Paevos logo flies in with a spring, then the wordmark fades up. 1.9 s, then it zooms through into Welcome.'],
+    ['welcome','Welcome','Glow from the top, a waving dollar bill as the hero. Create account / Log in.'],
+    ['tour_home','App tour · Home','A look at connected accounts and activity.'],
+    ['tour_budget','App tour · Budget and goals','A look at planning and goals.'],
+    ['tour_ask','App tour · Ask','A look at asking questions about your money.'],
+    ['method','Sign-up method','Google, email or phone. Google opens a sign-in sheet.'],
+    ['contact','Phone number','Country chip, live-formatted number, in-app numpad. Continue lights up at 10 digits.',{phone:'4155550199'}],
+    ['contact','Email','Same step on the email path.',{method:'email'}],
+    ['code','6-digit code','Boxes pop as they fill, auto-advances on the sixth digit.'],
+    ['name','1 · Name','Progress bar begins. Just a first name.'],
+    ['goal','2 · Goal','One choice. Picking a card advances after a beat.'],
+    ['help','3 · Help with','Grouped chips, multi-select, count on the button.'],
+    ['pay','4 · Pay rhythm','Chips. Drives the paycheck math on the next screen.'],
+    ['income','5 · Take-home','Typed exact amount, quick picks, per-paycheck hint, or Skip.'],
+    ['accounts','6 · Accounts','Checkbox rows. Shapes what Home leads with.'],
+    ['checkin','7 · Check-in time','The daily-return hook: when Paevos has a fresh read waiting.'],
+    ['notifications','Notifications','Uppercase moment screen with a live toggle and a sample alert card.',{notif:null}],
+    ['faceid','Face ID','Second moment screen.'],
+    ['paywall','Monthly subscription','Subscription comes before bank connection. $8.99 per month.'],
+    ['connect','Connect a bank','Plaid, read-only. Later is always available.'],
+    ['building','Building','Ring fills as each step ticks, naming the user’s own answers.'],
+    ['ready','Ready','The waving bill returns. Summary chips of what they chose.']
+  ];
+  const scheme=matchMedia('(prefers-color-scheme: light)'); let themeChoice='system';
+  function applyTheme(){const light=themeChoice==='system'?scheme.matches:themeChoice==='light';document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('light',light));document.body.classList.toggle('light-bench',light);['system','light','dark'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed',id===themeChoice))}
+  ['system','light','dark'].forEach(id=>document.getElementById(id).onclick=()=>{themeChoice=id;applyTheme()});scheme.addEventListener('change',()=>{if(themeChoice==='system')applyTheme()});
+  const grid=document.getElementById('grid');
+  frames.forEach(([step,title,desc,extra])=>{const cell=document.createElement('article');cell.className='cell';cell.innerHTML=`<h3>${title}</h3><p>${desc}</p><div class="phone" data-step="${step}"></div>`;grid.appendChild(cell);
+    PaevosOnboarding.mount(cell.querySelector('.phone'),{static:true,state:Object.assign({},base,{step},extra||{})})});
+  applyTheme();
+</script>
+</body></html>

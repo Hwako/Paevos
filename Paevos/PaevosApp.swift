@@ -20,7 +20,15 @@ struct PaevosApp: App {
 
     private var isDesignVerification: Bool {
         #if DEBUG
-        ProcessInfo.processInfo.arguments.contains { $0.hasSuffix("-v5") }
+        ProcessInfo.processInfo.arguments.contains { $0.hasSuffix("-v5") || $0 == "--handoff-fixtures" || $0.hasPrefix("--handoff-tab=") }
+        #else
+        false
+        #endif
+    }
+
+    private var isOnboardingVerification: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("--handoff-onboarding=") }
         #else
         false
         #endif
@@ -28,7 +36,7 @@ struct PaevosApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if hasCompletedOnboarding || isDesignVerification {
+            if (hasCompletedOnboarding || isDesignVerification) && !isOnboardingVerification {
                 PremiumExperience()
             } else {
                 OnboardingView()

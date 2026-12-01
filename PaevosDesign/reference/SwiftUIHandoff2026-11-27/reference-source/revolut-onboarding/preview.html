@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paevos · Onboarding preview</title><link rel="stylesheet" href="style.css?v=categories3"></head>
+<body>
+<main class="bench">
+  <header class="bench-head">
+    <div><h1>Paevos onboarding · Premium</h1><p>Splash → welcome → app tour → sign up (Apple, Google, email or phone) → code → name → 7 personal questions → notifications → Face ID → subscription → connect a bank → build → ready. Standalone preview. The real app is untouched; nothing signs in, texts, or registers notifications.</p></div>
+    <nav class="bench-links"><span class="seg"><button id="system" aria-pressed="true">System</button><button id="dark" aria-pressed="false">Dark</button><button id="light" aria-pressed="false">Light</button></span><button id="restart">Restart</button><button id="auto">Play it for me</button><a href="explore.html">See every screen</a></nav>
+  </header>
+  <section class="stage">
+    <aside class="note">
+      <h2>What was taken from Revolut</h2>
+      <p>A guided setup with a quick look at the app, clear choices, and a simple subscription step before connecting a bank.</p>
+      <p>What is Paevos: the Paevos logo, the premium app palette, and questions that shape the experience.</p>
+      <p class="small">Try: tap through with the on-screen keys. Back arrows work. Google shows a sign-in sheet. Any 6 digits pass the code screen.</p>
+    </aside>
+    <div class="phone" id="phone"></div>
+    <aside class="note">
+      <h2>The questions</h2>
+      <ol>
+        <li>First name</li>
+        <li>What brings you here (one goal)</li>
+        <li>What to help with (chips, multi)</li>
+        <li>Pay rhythm</li>
+        <li>Monthly take-home, typed exactly, or skip</li>
+        <li>Accounts you use day to day</li>
+        <li>When you like to check in</li>
+      </ol>
+      <p style="margin-top:14px">Then: allow alerts, enable Face ID, choose Base or Pro, connect a bank through Plaid (or later), and a short build step that names the user’s own answers back to them.</p>
+      <p class="small">Every entrance is staggered: title, help text, then options, 70 ms apart. The original logo flies in on the splash.</p>
+    </aside>
+  </section>
+</main>
+<script src="onboarding.js?v=categories3"></script>
+<script>
+  const app=PaevosOnboarding.mount(document.getElementById('phone'));
+  const scheme=matchMedia('(prefers-color-scheme: light)'); let themeChoice='system';
+  function applyTheme(){const light=themeChoice==='system'?scheme.matches:themeChoice==='light';document.getElementById('phone').classList.toggle('light',light);document.body.classList.toggle('light-bench',light);document.querySelectorAll('.appshot iframe').forEach(frame=>{const url=new URL(frame.src);url.searchParams.set('theme',light?'light':'dark');frame.src=url.toString()});['system','light','dark'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed',id===themeChoice))}
+  ['system','light','dark'].forEach(id=>document.getElementById(id).onclick=()=>{themeChoice=id;applyTheme()});scheme.addEventListener('change',()=>{if(themeChoice==='system')applyTheme()});
+  document.getElementById('restart').onclick=()=>app.restart();
+  document.getElementById('auto').onclick=()=>{app.restart();app.autoplay()};
+  if(location.search.includes('autoplay')){window.__autoplayMs=app.autoplay()}
+  applyTheme();
+</script>
+</body></html>
