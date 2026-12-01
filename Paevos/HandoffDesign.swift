@@ -325,9 +325,12 @@ struct HandoffMerchantMark: View {
     let name: String
     var size: CGFloat = 38
     private static let logos = ["starbucks": "LogoStarbucks", "metro pass": "LogoMetro", "blue bottle": "LogoBlueBottle", "sweetgreen": "LogoSweetgreen", "whole foods": "LogoWholeFoods", "uber": "LogoUber", "ralphs": "LogoRalphs", "target": "LogoTarget", "bavel": "LogoBavel", "jon & vinny’s": "LogoJonVinnys", "dayglow": "LogoDayglow", "trader joe’s": "LogoTraderJoes", "gjusta": "LogoGjusta", "shell": "LogoShell", "spotify": "MerchantSpotify", "netflix": "MerchantNetflix"]
+    /// Square brand marks, shown padded inside a white circle.
+    private static let padded = ["amazon": "MerchantAmazon", "apple": "MerchantApple", "cvs": "MerchantCVS", "chipotle": "MerchantChipotle", "domino’s": "MerchantDominos", "h&m": "MerchantHM", "lyft": "MerchantLyft", "uber eats": "MerchantUberEats", "zara": "MerchantZara"]
     var body: some View {
         Group {
             if let asset = Self.logos[name.lowercased()] { Image(asset).resizable().scaledToFill() }
+            else if let asset = Self.padded[name.lowercased()] { Image(asset).resizable().scaledToFit().padding(size * 0.16).frame(maxWidth: .infinity, maxHeight: .infinity).background(.white) }
             else { Text(String(name.prefix(1)).uppercased()).font(.system(size: size * 0.37, weight: .bold)).foregroundStyle(.white).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(hex: 0x7C9086)) }
         }.frame(width: size, height: size).clipShape(Circle()).accessibilityHidden(true)
     }

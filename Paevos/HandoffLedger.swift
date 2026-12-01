@@ -114,6 +114,9 @@ final class HandoffLedger {
             HandoffBill(name: "Car insurance", amount: 142, due: calendar.date(byAdding: .day, value: 1, to: Handoff.now) ?? Handoff.now, frequency: "Monthly", previous: 142),
             HandoffBill(name: "Spotify", amount: 12, due: calendar.date(byAdding: .day, value: 3, to: Handoff.now) ?? Handoff.now, frequency: "Monthly", previous: 12),
             HandoffBill(name: "Internet", amount: 68, due: calendar.date(byAdding: .day, value: 8, to: Handoff.now) ?? Handoff.now, frequency: "Monthly", previous: 62),
+            HandoffBill(name: "Phone", amount: 45, due: calendar.date(byAdding: .day, value: 5, to: Handoff.now) ?? Handoff.now, frequency: "Monthly", previous: 45),
+            HandoffBill(name: "Electricity", amount: 54, due: calendar.date(byAdding: .day, value: 6, to: Handoff.now) ?? Handoff.now, frequency: "Monthly", previous: 61),
+            HandoffBill(name: "Gym", amount: 39, due: calendar.date(byAdding: .day, value: 12, to: Handoff.now) ?? Handoff.now, frequency: "Monthly", previous: 39),
             HandoffBill(name: "Rent", amount: 1480, due: calendar.date(from: calendar.dateComponents([.year, .month], from: Handoff.now)) ?? Handoff.now, paid: true, frequency: "Monthly", previous: 1480)
         ]
         payoffs = [

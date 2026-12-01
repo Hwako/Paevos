@@ -14,7 +14,12 @@ enum HandoffTransactionFixtures {
             ("Jon & Vinny’s", "Dining & coffee", 5200, 7), ("Dayglow", "Dining & coffee", 600, 6),
             ("Whole Foods", "Groceries", 7600, 5), ("Uber", "Transport", 2000, 4),
             ("Trader Joe’s", "Groceries", 6400, 3), ("Gjusta", "Dining & coffee", 1200, 2),
-            ("Shell", "Transport", 3800, 1)
+            ("Shell", "Transport", 3800, 1),
+            // Extra activity so every screen looks lived-in.
+            ("Lyft", "Transport", 1875, 11), ("Amazon", "Shopping", 6499, 11), ("Chipotle", "Dining & coffee", 1425, 10),
+            ("Netflix", "Entertainment", 1549, 10), ("H&M", "Shopping", 4800, 9), ("CVS", "Health", 2340, 9),
+            ("AMC Theatres", "Entertainment", 3200, 7), ("Zara", "Shopping", 8900, 6), ("Domino’s", "Dining & coffee", 2260, 5),
+            ("Apple", "Other", 299, 4), ("Uber Eats", "Dining & coffee", 3140, 3), ("Walgreens", "Health", 1680, 2)
         ]
         return rows.enumerated().map { index, row in
             // Stable fixture identity keeps selection and row state intact across redraws.

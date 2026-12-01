@@ -51,14 +51,15 @@ struct PremiumExperience: View {
     private var goals: [PremiumGoal] { Handoff.fixtures ? Self.fixtureGoals : cloud.userID == nil ? decode(goalsJSON) : cloud.goals.map { PremiumGoal(id: $0.id, name: $0.name, target: Double($0.targetCents) / 100, saved: Double($0.savedCents) / 100) } }
     private static let fixtureGoals: [PremiumGoal] = {
         #if DEBUG
-        [PremiumGoal(name: "Emergency fund", target: 3000, saved: 1840, monthly: 160), PremiumGoal(name: "Japan trip", target: 2400, saved: 420, monthly: 120)]
+        [PremiumGoal(name: "Emergency fund", target: 3000, saved: 1840, monthly: 160), PremiumGoal(name: "Japan trip", target: 2400, saved: 420, monthly: 120),
+         PremiumGoal(name: "New laptop", target: 1800, saved: 650, monthly: 150, icon: "laptopcomputer"), PremiumGoal(name: "Wedding gift", target: 400, saved: 300, monthly: 50, icon: "gift")]
         #else
         []
         #endif
     }()
     private static let fixtureBudgets: [PremiumBudget] = {
         #if DEBUG
-        [PremiumBudget(name: "Groceries", amount: 500), PremiumBudget(name: "Dining & coffee", amount: 250), PremiumBudget(name: "Transport", amount: 200), PremiumBudget(name: "Other", amount: 250)]
+        [PremiumBudget(name: "Groceries", amount: 500), PremiumBudget(name: "Dining & coffee", amount: 320), PremiumBudget(name: "Transport", amount: 200), PremiumBudget(name: "Shopping", amount: 300), PremiumBudget(name: "Entertainment", amount: 120), PremiumBudget(name: "Health", amount: 100), PremiumBudget(name: "Other", amount: 250)]
         #else
         []
         #endif
@@ -257,7 +258,7 @@ struct PremiumExperience: View {
         return order.filter { used.contains($0) } + used.subtracting(order).sorted()
     }
     private func categoryColor(_ name: String) -> Color {
-        switch name { case "Groceries": Handoff.chartColors[0]; case "Dining & coffee": Handoff.chartColors[1]; case "Transport": Handoff.chartColors[2]; default: Handoff.chartColors[3] }
+        switch name { case "Groceries": Handoff.chartColors[0]; case "Dining & coffee": Handoff.chartColors[1]; case "Transport": Handoff.chartColors[2]; case "Shopping": Handoff.chartColors[3]; case "Entertainment": Color(hex: 0xC99A9A); case "Health": Color(hex: 0x9CC2C6); default: Handoff.chartColors[4] }
     }
     private func transactionDays(_ items: [ManualTransaction]) -> [(day: Date, items: [ManualTransaction])] {
         Dictionary(grouping: items) { Calendar.current.startOfDay(for: $0.date) }.map { (day: $0.key, items: $0.value) }.sorted { $0.day > $1.day }
@@ -311,7 +312,7 @@ struct PremiumExperience: View {
                 Button { cloud.message = nil; selectedBudget = item } label: { HStack(alignment: .top, spacing: 14) {
                     categoryMark(item.name).foregroundStyle(Handoff.iconTint).frame(width: 36, height: 36).background(Handoff.iconWash, in: Circle()).padding(.top, -6)
                     VStack(alignment: .leading, spacing: 9) {
-                        HStack { Text(item.name).font(Handoff.section); Spacer(); Text((item.amount - used).formatted(.currency(code: "USD").precision(.fractionLength(0))) + " left").font(Handoff.caption).foregroundStyle(Handoff.muted).monospacedDigit() }
+                        HStack { Text(item.name).font(Handoff.section); Spacer(); Text(item.amount - used > -0.5 ? max(0, item.amount - used).formatted(.currency(code: "USD").precision(.fractionLength(0))) + " left" : (used - item.amount).formatted(.currency(code: "USD").precision(.fractionLength(0))) + " over").font(Handoff.caption).foregroundStyle(Handoff.muted).monospacedDigit() }
                         GeometryReader { geometry in ZStack(alignment: .leading) { Capsule().fill(PremiumStyle.rule); Capsule().fill(Handoff.progress).frame(width: geometry.size.width * min(used / max(item.amount, 1), 1)) } }.frame(height: 8)
                         Text(cloud.userID == nil ? "\(used.formatted(.currency(code: "USD").precision(.fractionLength(0)))) of \(item.amount.formatted(.currency(code: "USD").precision(.fractionLength(0))))" : "Monthly limit").font(Handoff.caption).foregroundStyle(Handoff.muted)
                         let merchants = thisMonth.filter { $0.category == item.name }.sorted { $0.date > $1.date }.map(\.name).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }

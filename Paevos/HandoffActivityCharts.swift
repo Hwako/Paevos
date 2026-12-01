@@ -91,7 +91,9 @@ struct HandoffBreakdown: View {
         }.sorted { $0.amount > $1.amount }
     }
     var body: some View {
-        let entries = categories
+        // Top three categories by amount, with the rest grouped so the ring keeps its size.
+        let all = categories
+        let entries = all.count <= 4 ? all : Array(all.prefix(3)) + [Category(name: "Everything else", amount: all.dropFirst(3).reduce(0) { $0 + $1.amount }, count: all.dropFirst(3).reduce(0) { $0 + $1.count })]
         let total = entries.reduce(0) { $0 + $1.amount }
         if entries.isEmpty {
             HandoffEmpty(title: "Where it went", detail: "Your category breakdown appears when you add transactions.", icon: "chart.pie")
